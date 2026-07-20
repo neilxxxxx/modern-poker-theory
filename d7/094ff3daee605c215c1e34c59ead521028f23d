@@ -1,0 +1,22 @@
+src/data/modules.zh.ts
+  s_a42fb8acae75d5::t_2a08d3d5b87262 9-10,12,20,24-25,30,35,39,43,53,59,63-65,70,74,76,78-87,94,99,105,109-116,121,125,127,129-132,139,143,148,154,158-161,166,170,174,176,178-186,193,197,209-210,212,220,224-226,231,235,237,239-246,253,257,263,267-269,274,279,283,287,291,296,300,306,310-313,318,322,324,326-333,340,344,350,354-357,362,366,372,376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "d7094ff3daee605c215c1e34c59ead521028f23d",
+  "prompts": {},
+  "logical_commit_id": "d7094ff3daee605c215c1e34c59ead521028f23d",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 10337,
+      "total_deletions": 4228
+    }
+  }
+}
