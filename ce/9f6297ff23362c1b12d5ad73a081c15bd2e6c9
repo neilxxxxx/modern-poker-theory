@@ -1,0 +1,23 @@
+docs/superpowers/specs/2026-07-20-bilingual-chinese-design.md
+  s_a42fb8acae75d5::t_2a6d5f26ca81f5 12
+  s_a42fb8acae75d5::t_f6188b1fe9d2ad 1-11,13-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "ce9f6297ff23362c1b12d5ad73a081c15bd2e6c9",
+  "prompts": {},
+  "logical_commit_id": "ce9f6297ff23362c1b12d5ad73a081c15bd2e6c9",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 115,
+      "total_deletions": 1
+    }
+  }
+}
