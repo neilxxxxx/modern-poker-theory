@@ -1,30 +1,35 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useProgressStore } from '../../store/progressStore';
 import { getLevelForXP } from '../../types';
+import { useCopy, useLocale } from '../../i18n/LocaleProvider';
+import { getLocalizedLevelName } from '../../data/levels';
 
 export function Navbar() {
   const { xp, streakDays } = useProgressStore();
   const level = getLevelForXP(xp);
   const location = useLocation();
+  const { locale, setLocale } = useLocale();
+  const copy = useCopy();
+  const levelName = getLocalizedLevelName(locale, level.level);
 
   const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/learn', label: 'Learn' },
-    { to: '/tools', label: 'Tools' },
-    { to: '/progress', label: 'Progress' },
-    { to: '/reference', label: '📖 Reference' },
+    { to: '/', label: copy.nav.home },
+    { to: '/learn', label: copy.nav.learn },
+    { to: '/tools', label: copy.nav.tools },
+    { to: '/progress', label: copy.nav.progress },
+    { to: '/reference', label: copy.nav.reference },
   ];
+
+  const nextLocale = locale === 'en' ? 'zh' : 'en';
 
   return (
     <nav className="sticky top-0 z-50 bg-[#0d1f13]/95 backdrop-blur border-b border-[#2a4a30]">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <span className="text-xl">🃏</span>
           <span className="font-bold text-[#c9a227] hidden sm:block">MPT Academy</span>
         </Link>
 
-        {/* Nav links */}
         <div className="flex items-center gap-1">
           {navLinks.map(link => (
             <Link
@@ -41,8 +46,16 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* XP + Streak */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setLocale(nextLocale)}
+            className="px-2.5 py-1 rounded-full border border-[#2a4a30] text-[#9db89f] hover:text-[#f0ebe0] hover:border-[#c9a227]/60 text-xs font-semibold transition-colors"
+            aria-label={locale === 'en' ? copy.nav.switchToChinese : copy.nav.switchToEnglish}
+          >
+            {locale === 'en' ? '中文' : 'EN'}
+          </button>
+
           {streakDays > 0 && (
             <div className="flex items-center gap-1 text-sm">
               <span>🔥</span>
@@ -50,8 +63,8 @@ export function Navbar() {
             </div>
           )}
           <Link to="/progress" className="flex items-center gap-1.5 bg-[#162b1a] border border-[#2a4a30] rounded-full px-3 py-1 hover:border-[#c9a227] transition-colors">
-            <span className="text-[#c9a227] text-sm font-bold">{xp.toLocaleString()} XP</span>
-            <span className="text-[#9db89f] text-xs hidden sm:block">· {level.name}</span>
+            <span className="text-[#c9a227] text-sm font-bold">{xp.toLocaleString()} {copy.common.xp}</span>
+            <span className="text-[#9db89f] text-xs hidden sm:block">· {levelName}</span>
           </Link>
         </div>
       </div>
