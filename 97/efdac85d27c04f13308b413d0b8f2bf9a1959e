@@ -1,0 +1,38 @@
+src/data/badges.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1,3-4,6-15
+src/data/modules.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1,3-4,6-9,11,13,15-16,19-25,28-31
+src/data/modules.en.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-2758
+src/data/modules.zh.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-2758
+src/data/quizzes.en.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-925
+src/data/badges.zh.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-102
+src/data/quizzes.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1,3-9,11,13-15,17-19
+src/data/badges.en.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-102
+src/data/quizzes.zh.ts
+  s_a42fb8acae75d5::t_9a112ec70c1d7b 1-925
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "97efdac85d27c04f13308b413d0b8f2bf9a1959e",
+  "prompts": {},
+  "logical_commit_id": "97efdac85d27c04f13308b413d0b8f2bf9a1959e",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 9853,
+      "total_deletions": 3805
+    }
+  }
+}
