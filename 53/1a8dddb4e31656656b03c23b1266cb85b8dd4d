@@ -1,0 +1,32 @@
+src/pages/Reference.tsx
+  s_a42fb8acae75d5::t_8ce828f810cc15 2-3,15-17,24,42-43,63-64,70,72,75,83,100,102,125,134
+src/pages/Landing.tsx
+  s_a42fb8acae75d5::t_0a098c9def6903 2-3,15-16,18-20,24,32,34,37,45,51,57,65-71,78,90,92,95,98,110,115-117,121,135,137,165,177,179,181,186
+src/pages/Lesson.tsx
+  s_a42fb8acae75d5::t_449fc2d57d0c52 3-4,11-13,16,23-24,33-34,47-52,57,107,111,126,128-129,144,176,183,190,197-199,201,203-204,208
+src/pages/Quiz.tsx
+  s_a42fb8acae75d5::t_ea63ecd5ded3d0 3-4,10-11,14-15,21-22,34,36,39,50,60-61,71,73
+src/pages/Dashboard.tsx
+  s_a42fb8acae75d5::t_dcc47119175000 2-3,16-18,21,26-27,31,55,65,68,83,95,106,115
+src/pages/Progress.tsx
+  s_a42fb8acae75d5::t_cf514e1f712120 2-5,10-13,21,23,27,32-35,48,51-52,82,84,87-89,103,114,116,129,133,153,164,169,180-181,186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "531a8dddb4e31656656b03c23b1266cb85b8dd4d",
+  "prompts": {},
+  "logical_commit_id": "531a8dddb4e31656656b03c23b1266cb85b8dd4d",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 10047,
+      "total_deletions": 3964
+    }
+  }
+}
