@@ -1,0 +1,24 @@
+src/components/layout/Navbar.tsx
+  s_a42fb8acae75d5::t_020d5a88251694 4-5,11-13,16-20,23-24,48-58,66-67
+src/data/levels.ts
+  s_a42fb8acae75d5::t_f59dac70ff5eb1 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "0d374bcf7780da6a6072ac84ede6107555176ff2",
+  "prompts": {},
+  "logical_commit_id": "0d374bcf7780da6a6072ac84ede6107555176ff2",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 2167,
+      "total_deletions": 17
+    }
+  }
+}
