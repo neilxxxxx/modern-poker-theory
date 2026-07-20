@@ -1,0 +1,28 @@
+src/i18n/locale.ts
+  s_a42fb8acae75d5::t_b1935a17774b05 1-17
+src/i18n/LocaleProvider.tsx
+  s_a42fb8acae75d5::t_847f22322ca793 1-43
+src/main.tsx
+  s_a42fb8acae75d5::t_cd9d53776050b5 1-5,9-11,13
+src/i18n/copy.ts
+  s_a42fb8acae75d5::t_c61e081ba4c191 1-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "f4b5ab4b9182e1548a3aab3c4b2d30310276b6c3",
+  "prompts": {},
+  "logical_commit_id": "f4b5ab4b9182e1548a3aab3c4b2d30310276b6c3",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 2087,
+      "total_deletions": 6
+    }
+  }
+}
