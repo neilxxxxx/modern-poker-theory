@@ -772,6 +772,7 @@ export const QUIZZES: Record<string, QuizQuestion[]> = {
       correctAnswer: 67,
       tolerance: 1,
       hint: 'MDF = P/(P+B). P = 100, B = 50. Compute and express as a percentage.',
+      explanation: 'MDF = 100 ÷ (100 + 50) = 100 ÷ 150 = 66.7%, rounded to 67%. You must continue with about two-thirds of your range to prevent the bet from being automatically profitable.',
     },
     {
       id: 'm10q5', moduleId: 'module10', type: 'multi-choice', difficulty: 3, xpReward: 15,
