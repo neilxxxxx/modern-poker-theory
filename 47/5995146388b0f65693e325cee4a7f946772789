@@ -1,0 +1,93 @@
+src/components/quiz/QuizEngine.tsx
+  s_a42fb8acae75d5::t_646157764b3e83 226
+  s_a42fb8acae75d5::t_a2a193c79fc116 362
+  s_a42fb8acae75d5::t_36d4517381a5a6 24
+  s_a42fb8acae75d5::t_5bd27c78ef274a 153
+  s_a42fb8acae75d5::t_b8f7b914b381bd 263,276
+  s_a42fb8acae75d5::t_da2ce8a0f6fad0 7-8
+  s_a42fb8acae75d5::t_0ade971bcb9952 368
+  s_a42fb8acae75d5::t_8952409a5913dd 281
+  s_a42fb8acae75d5::t_5258161b0cd1b2 172
+  s_a42fb8acae75d5::t_77bd040850a278 125
+  s_a42fb8acae75d5::t_4936987868e5be 243
+  s_a42fb8acae75d5::t_c45fa239a1a082 351,353
+  s_a42fb8acae75d5::t_c0b69d409d958e 214
+  s_a42fb8acae75d5::t_8dc93b5d5355da 298-299,303,308
+  s_a42fb8acae75d5::t_22213483db6845 256-257
+  s_a42fb8acae75d5::t_86cf39e0c8eac6 270
+  s_a42fb8acae75d5::t_39b39d85852dc8 321
+  s_a42fb8acae75d5::t_008e025150b4f1 159
+  s_a42fb8acae75d5::t_2fbc2e1b0f7d63 289
+  s_a42fb8acae75d5::t_9d8ff4b0c47172 346-347
+src/components/poker/RangeGrid.tsx
+  s_a42fb8acae75d5::t_8e3db57971d05f 140
+  s_a42fb8acae75d5::t_fabfcc9d072571 144
+  s_a42fb8acae75d5::t_4c87ec8d6b28f0 160
+  s_a42fb8acae75d5::t_7efad448b478d0 40
+  s_a42fb8acae75d5::t_41ae9a78acb741 148
+  s_a42fb8acae75d5::t_b3fd69b7de0442 153
+  s_a42fb8acae75d5::t_721b9016581404 2
+src/components/tools/EVCalculator.tsx
+  s_a42fb8acae75d5::t_a2f498e09d59c7 24
+  s_a42fb8acae75d5::t_cfba139f461b7b 66
+  s_a42fb8acae75d5::t_1cdbc58a70d450 77
+  s_a42fb8acae75d5::t_d08f057f4b561f 33
+  s_a42fb8acae75d5::t_9e4e0e4f4e02ec 5
+  s_a42fb8acae75d5::t_017023516a399e 90
+  s_a42fb8acae75d5::t_0d66ea09887303 70
+  s_a42fb8acae75d5::t_abbe126baa08d1 60
+  s_a42fb8acae75d5::t_3d8a518f08664a 42
+  s_a42fb8acae75d5::t_71f0f3f8b04db9 20
+  s_a42fb8acae75d5::t_424f6254144817 2
+src/pages/Tools.tsx
+  s_a42fb8acae75d5::t_656b8ea848823e 61
+  s_a42fb8acae75d5::t_f69d7f15b77fff 92-95
+  s_a42fb8acae75d5::t_e900b958587b02 5
+  s_a42fb8acae75d5::t_d86ce0fab3f9d5 64,66-71
+  s_a42fb8acae75d5::t_5c8da84217c55c 10,14-16
+  s_a42fb8acae75d5::t_811d0e596df931 22-23
+  s_a42fb8acae75d5::t_fe05a0ac753a01 50,52
+  s_a42fb8acae75d5::t_2bf2abfefdf42d 76
+src/components/tools/PotOddsCalc.tsx
+  s_a42fb8acae75d5::t_83ac092e3951b7 17
+  s_a42fb8acae75d5::t_84bbf0ff6ecf06 46
+  s_a42fb8acae75d5::t_1561e89188c8e2 51
+  s_a42fb8acae75d5::t_3d5b17789edd1f 55
+  s_a42fb8acae75d5::t_b49cc95bc4e387 66
+  s_a42fb8acae75d5::t_fac6c2f0601e51 30
+  s_a42fb8acae75d5::t_92ffa04db2d4d4 68
+  s_a42fb8acae75d5::t_12a1041aafe352 65
+  s_a42fb8acae75d5::t_9e9b7dd22346ed 42
+  s_a42fb8acae75d5::t_6ecafd1875ef29 2
+  s_a42fb8acae75d5::t_dcec930ae31a14 5
+  s_a42fb8acae75d5::t_557e1418e43713 59
+  s_a42fb8acae75d5::t_98d5e3cf95f6b9 21
+src/components/lessons/LessonContent.tsx
+  s_a42fb8acae75d5::t_78f437e0cfabd5 199-202
+  s_a42fb8acae75d5::t_95e2a1e44845d0 217
+  s_a42fb8acae75d5::t_f1425a50daaf7a 206
+  s_a42fb8acae75d5::t_12aae2355d4dc1 57
+  s_a42fb8acae75d5::t_378b3b72464244 69
+  s_a42fb8acae75d5::t_05fdff18751ed6 5
+  s_a42fb8acae75d5::t_72266ca61301ab 28-35,39-40
+  s_a42fb8acae75d5::t_d1b7168d8c8841 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "475995146388b0f65693e325cee4a7f946772789",
+  "prompts": {},
+  "logical_commit_id": "475995146388b0f65693e325cee4a7f946772789",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 10181,
+      "total_deletions": 4099
+    }
+  }
+}
