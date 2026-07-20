@@ -2,6 +2,7 @@ import type { LessonSection } from '../../types';
 import { HandDisplay } from '../cards/PlayingCard';
 import { PokerTable } from '../poker/PokerTable';
 import { RangeGrid } from '../poker/RangeGrid';
+import { useCopy } from '../../i18n/LocaleProvider';
 
 interface Props {
   sections: LessonSection[];
@@ -24,57 +25,19 @@ function renderText(text: string) {
 }
 
 const CALLOUT_STYLES = {
-  concept: {
-    border: 'border-[#c9a227]',
-    bg: 'bg-[#c9a227]/10',
-    label: '💡 Key Concept',
-    labelColor: 'text-[#c9a227]',
-  },
-  example: {
-    border: 'border-blue-500',
-    bg: 'bg-blue-900/20',
-    label: '📝 Example',
-    labelColor: 'text-blue-400',
-  },
-  warning: {
-    border: 'border-[#f87171]',
-    bg: 'bg-red-900/20',
-    label: '⚠️ Watch Out',
-    labelColor: 'text-[#f87171]',
-  },
-  tip: {
-    border: 'border-[#4ade80]',
-    bg: 'bg-green-900/20',
-    label: '✅ Quick Summary',
-    labelColor: 'text-[#4ade80]',
-  },
-  definition: {
-    border: 'border-blue-400',
-    bg: 'bg-blue-900/20',
-    label: '📐 Definition',
-    labelColor: 'text-blue-400',
-  },
-  theorem: {
-    border: 'border-purple-400',
-    bg: 'bg-purple-900/20',
-    label: '📜 Theorem',
-    labelColor: 'text-purple-400',
-  },
-  proof: {
-    border: 'border-slate-400',
-    bg: 'bg-slate-900/20',
-    label: '🔍 Proof',
-    labelColor: 'text-slate-300',
-  },
-  lemma: {
-    border: 'border-amber-400',
-    bg: 'bg-amber-900/20',
-    label: 'Lemma',
-    labelColor: 'text-amber-400',
-  },
+  concept: { border: 'border-[#c9a227]', bg: 'bg-[#c9a227]/10', labelColor: 'text-[#c9a227]' },
+  example: { border: 'border-blue-500', bg: 'bg-blue-900/20', labelColor: 'text-blue-400' },
+  warning: { border: 'border-[#f87171]', bg: 'bg-red-900/20', labelColor: 'text-[#f87171]' },
+  tip: { border: 'border-[#4ade80]', bg: 'bg-green-900/20', labelColor: 'text-[#4ade80]' },
+  definition: { border: 'border-blue-400', bg: 'bg-blue-900/20', labelColor: 'text-blue-400' },
+  theorem: { border: 'border-purple-400', bg: 'bg-purple-900/20', labelColor: 'text-purple-400' },
+  proof: { border: 'border-slate-400', bg: 'bg-slate-900/20', labelColor: 'text-slate-300' },
+  lemma: { border: 'border-amber-400', bg: 'bg-amber-900/20', labelColor: 'text-amber-400' },
 };
 
 export function LessonContent({ sections }: Props) {
+  const copy = useCopy();
+
   return (
     <div className="space-y-5">
       {sections.map((section, i) => {
@@ -91,7 +54,7 @@ export function LessonContent({ sections }: Props) {
             const isProof = section.calloutType === 'proof';
             return (
               <div key={i} className={`border-l-4 ${style.border} ${style.bg} rounded-r-lg p-4`}>
-                <div className={`text-sm font-bold mb-2 ${style.labelColor}`}>{style.label}</div>
+                <div className={`text-sm font-bold mb-2 ${style.labelColor}`}>{copy.lessonContent.callouts[section.calloutType ?? 'concept']}</div>
                 <div className="text-[#f0ebe0] text-sm leading-relaxed whitespace-pre-line">
                   {renderText(section.content ?? '')}
                   {isProof && <span className="float-right text-slate-300 font-bold">∎</span>}
@@ -103,7 +66,7 @@ export function LessonContent({ sections }: Props) {
           case 'key-point':
             return (
               <div key={i} className="bg-[#c9a227]/10 border border-[#c9a227]/40 rounded-lg p-4">
-                <div className="text-[#c9a227] font-bold text-sm mb-1">⭐ Remember This</div>
+                <div className="text-[#c9a227] font-bold text-sm mb-1">{copy.lessonContent.rememberThis}</div>
                 <div className="text-[#f0ebe0] font-medium text-sm leading-relaxed">
                   {renderText(section.content ?? '')}
                 </div>
@@ -130,7 +93,7 @@ export function LessonContent({ sections }: Props) {
                 )}
                 {section.cards && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[#9db89f] text-sm">Flop:</span>
+                    <span className="text-[#9db89f] text-sm">{copy.lessonContent.flop}:</span>
                     <HandDisplay cards={section.cards} size="lg" animate />
                   </div>
                 )}
@@ -233,14 +196,14 @@ export function LessonContent({ sections }: Props) {
             const s = section.scenarioData;
             if (!s) return null;
             const rows = [
-              { label: 'Pot', value: s.pot },
-              { label: 'Stacks', value: s.stacks },
-              { label: 'Position', value: s.position },
-              ...(s.action ? [{ label: 'Action', value: s.action }] : []),
+              { label: copy.lessonContent.scenarioRows.pot, value: s.pot },
+              { label: copy.lessonContent.scenarioRows.stacks, value: s.stacks },
+              { label: copy.lessonContent.scenarioRows.position, value: s.position },
+              ...(s.action ? [{ label: copy.lessonContent.scenarioRows.action, value: s.action }] : []),
             ];
             return (
               <div key={i} className="bg-[#0d1f13] border border-[#2a4a30] rounded-lg p-4">
-                <div className="text-[#c9a227] text-sm font-bold mb-3">🃏 Scenario</div>
+                <div className="text-[#c9a227] text-sm font-bold mb-3">{copy.lessonContent.scenario}</div>
                 <div className="space-y-1.5 text-sm">
                   {rows.map(({ label, value }) => (
                     <div key={label} className="flex gap-2">
@@ -251,7 +214,7 @@ export function LessonContent({ sections }: Props) {
                 </div>
                 {s.board && s.board.length > 0 && (
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="text-[#9db89f] text-sm w-20 shrink-0">Board:</span>
+                    <span className="text-[#9db89f] text-sm w-20 shrink-0">{copy.lessonContent.board}:</span>
                     <HandDisplay cards={s.board} size="md" animate />
                   </div>
                 )}

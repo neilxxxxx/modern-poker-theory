@@ -4,6 +4,8 @@ import type { QuizQuestion, QuizAttempt, QuizAnswer } from '../../types';
 import { useProgressStore } from '../../store/progressStore';
 import { MODULE_BADGES } from '../../data/badges';
 import { HandDisplay } from '../cards/PlayingCard';
+import { useCopy } from '../../i18n/LocaleProvider';
+import type { UiCopy } from '../../i18n/copy';
 
 type QuizState = 'in-progress' | 'showing-feedback' | 'summary';
 
@@ -19,6 +21,7 @@ const STREAK_MULTIPLIER_THRESHOLD = 3;
 
 export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
   const navigate = useNavigate();
+  const copy = useCopy();
   const { recordQuizAttempt, unlockBadge, currentStreak, bumpSessionStreak, resetSessionStreak } = useProgressStore();
 
   const [state, setState] = useState<QuizState>('in-progress');
@@ -119,7 +122,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
   }
 
   if (state === 'summary' && attempt) {
-    return <QuizSummary attempt={attempt} questions={questions} onRetry={() => navigate(0)} onContinue={() => navigate('/learn')} />;
+    return <QuizSummary attempt={attempt} questions={questions} copy={copy.quiz} onRetry={() => navigate(0)} onContinue={() => navigate('/learn')} />;
   }
 
   const streakBonus = currentStreak >= STREAK_MULTIPLIER_THRESHOLD;
@@ -147,13 +150,13 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
         {/* Context cards */}
         {question.type === 'multi-choice' && question.context?.cards && (
           <div className="flex gap-2 items-center">
-            <span className="text-[#9db89f] text-sm">Hand:</span>
+            <span className="text-[#9db89f] text-sm">{copy.quiz.hand}</span>
             <HandDisplay cards={question.context.cards} size="md" />
           </div>
         )}
         {question.type === 'board-classify' && question.board && (
           <div className="flex gap-2 items-center">
-            <span className="text-[#9db89f] text-sm">Board:</span>
+            <span className="text-[#9db89f] text-sm">{copy.quiz.board}</span>
             <HandDisplay cards={question.board} size="lg" />
           </div>
         )}
@@ -166,7 +169,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
         {/* Hint for numeric */}
         {question.type === 'numeric-input' && state === 'in-progress' && (
           <div className="text-[#9db89f] text-xs font-mono bg-[#0d1f13] p-2 rounded">
-            Hint: {question.hint}
+            {copy.quiz.hint} {question.hint}
           </div>
         )}
 
@@ -208,7 +211,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
                       }
                     `}
                   >
-                    {opt === 'static' ? '🪨 Static' : '🌊 Dynamic'}
+                    {opt === 'static' ? copy.quiz.staticBoard : copy.quiz.dynamicBoard}
                   </button>
                 ))}
               </div>
@@ -220,7 +223,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
                   type="number"
                   value={numericInput}
                   onChange={e => setNumericInput(e.target.value)}
-                  placeholder="Enter your answer"
+                  placeholder={copy.quiz.numericPlaceholder}
                   className="flex-1 bg-[#0d1f13] border border-[#2a4a30] rounded-lg px-4 py-3 text-[#f0ebe0] text-lg font-mono focus:outline-none focus:border-[#c9a227]"
                   onKeyDown={e => e.key === 'Enter' && (selectedOption !== null || numericInput) && submitAnswer()}
                 />
@@ -237,7 +240,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
               }
               className="w-full py-3 bg-[#c9a227] hover:bg-[#e8c347] disabled:bg-[#2a4a30] disabled:text-[#9db89f] text-black font-bold rounded-lg transition-colors"
             >
-              Submit Answer
+              {copy.quiz.submitAnswer}
             </button>
           </>
         )}
@@ -250,32 +253,32 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
                 ? 'bg-green-900/30 border-green-600 text-green-400'
                 : 'bg-red-900/30 border-red-600 text-red-400'
             }`}>
-              {lastWasCorrect ? '✓ Correct!' : '✗ Incorrect'}
-              {lastWasCorrect && streakBonus && <span className="ml-2 text-[#fb923c]">🔥 Streak bonus!</span>}
+              {lastWasCorrect ? copy.quiz.correct : copy.quiz.incorrect}
+              {lastWasCorrect && streakBonus && <span className="ml-2 text-[#fb923c]">{copy.quiz.streakBonus}</span>}
             </div>
 
             {/* Show correct answer for wrong answers */}
             {!lastWasCorrect && question.type === 'multi-choice' && (
               <div className="text-sm text-[#9db89f]">
-                Correct answer: <span className="text-[#4ade80] font-bold">
+                {copy.quiz.correctAnswer} <span className="text-[#4ade80] font-bold">
                   {question.options.find(o => o.id === question.correctOptionId)?.text}
                 </span>
               </div>
             )}
             {!lastWasCorrect && question.type === 'board-classify' && (
               <div className="text-sm text-[#9db89f]">
-                This board is: <span className="text-[#4ade80] font-bold capitalize">{question.correctAnswer}</span>
+                {copy.quiz.thisBoardIs} <span className="text-[#4ade80] font-bold capitalize">{question.correctAnswer}</span>
                 <br /><span className="text-[#9db89f]/70">{question.whyHint}</span>
               </div>
             )}
             {!lastWasCorrect && question.type === 'numeric-input' && (
               <div className="text-sm text-[#9db89f]">
-                Correct answer: <span className="text-[#4ade80] font-bold">{question.correctAnswer}{question.unit}</span>
+                {copy.quiz.correctAnswer} <span className="text-[#4ade80] font-bold">{question.correctAnswer}{question.unit}</span>
               </div>
             )}
 
             <div className="bg-[#0d1f13] rounded-lg p-4 border border-[#2a4a30] text-sm text-[#f0ebe0] leading-relaxed">
-              <div className="text-[#9db89f] text-xs uppercase tracking-wider mb-2">Explanation</div>
+              <div className="text-[#9db89f] text-xs uppercase tracking-wider mb-2">{copy.quiz.explanation}</div>
               {question.explanation}
             </div>
 
@@ -283,7 +286,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
               onClick={nextQuestion}
               className="w-full py-3 bg-[#162b1a] hover:bg-[#2a4a30] border border-[#2a4a30] text-[#f0ebe0] font-bold rounded-lg transition-colors"
             >
-              {currentIndex === questions.length - 1 ? 'See Results →' : 'Next Question →'}
+              {currentIndex === questions.length - 1 ? copy.quiz.seeResults : copy.quiz.nextQuestion}
             </button>
           </div>
         )}
@@ -292,14 +295,17 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
   );
 }
 
+type QuizCopy = UiCopy['quiz'];
+
 interface SummaryProps {
   attempt: QuizAttempt;
   questions: QuizQuestion[];
+  copy: QuizCopy;
   onRetry: () => void;
   onContinue: () => void;
 }
 
-function QuizSummary({ attempt, onRetry, onContinue }: SummaryProps) {
+function QuizSummary({ attempt, copy, onRetry, onContinue }: SummaryProps) {
   const correctCount = attempt.answers.filter(a => a.correct).length;
   const total = attempt.answers.length;
   const passed = attempt.passed;
@@ -312,7 +318,7 @@ function QuizSummary({ attempt, onRetry, onContinue }: SummaryProps) {
 
       <div>
         <div className="text-4xl font-bold text-[#f0ebe0]">{attempt.score}%</div>
-        <div className="text-[#9db89f]">{correctCount} / {total} correct</div>
+        <div className="text-[#9db89f]">{copy.correctCount(correctCount, total)}</div>
       </div>
 
       {/* Score ring visualization */}
@@ -337,14 +343,14 @@ function QuizSummary({ attempt, onRetry, onContinue }: SummaryProps) {
       <div className={`p-4 rounded-xl border text-lg font-bold ${
         passed ? 'border-green-600 bg-green-900/20 text-green-400' : 'border-red-600 bg-red-900/20 text-red-400'
       }`}>
-        {passed ? '✓ Quiz Passed!' : '✗ Not quite — keep studying!'}
-        {passed && attempt.score === 100 && <div className="text-sm mt-1 text-[#c9a227]">🏆 Perfect Score!</div>}
+        {passed ? copy.passed : copy.notQuite}
+        {passed && attempt.score === 100 && <div className="text-sm mt-1 text-[#c9a227]">{copy.perfectScore}</div>}
       </div>
 
       <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-4">
-        <div className="text-[#c9a227] text-2xl font-bold">+{attempt.xpEarned} XP</div>
+        <div className="text-[#c9a227] text-2xl font-bold">{copy.xpSummary(attempt.xpEarned)}</div>
         <div className="text-[#9db89f] text-sm">
-          {passed ? `Includes +50 completion bonus${attempt.score === 100 ? ' + 100 perfect score bonus' : ''}` : 'Partial XP earned'}
+          {passed ? copy.completionBonus(attempt.score === 100) : copy.partialXp}
         </div>
       </div>
 
@@ -353,13 +359,13 @@ function QuizSummary({ attempt, onRetry, onContinue }: SummaryProps) {
           onClick={onRetry}
           className="flex-1 py-3 bg-[#162b1a] border border-[#2a4a30] hover:border-[#c9a227] text-[#f0ebe0] font-bold rounded-lg transition-colors"
         >
-          Retry Quiz
+          {copy.retryQuiz}
         </button>
         <button
           onClick={onContinue}
           className="flex-1 py-3 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-lg transition-colors"
         >
-          Continue Learning
+          {copy.continueLearning}
         </button>
       </div>
     </div>

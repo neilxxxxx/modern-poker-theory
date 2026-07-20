@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useCopy } from '../../i18n/LocaleProvider';
 
 export function EVCalculator() {
+  const copy = useCopy().tools.ev;
   const [equity, setEquity] = useState(40);
   const [potSize, setPotSize] = useState(100);
   const [betSize, setBetSize] = useState(0);
@@ -15,11 +17,11 @@ export function EVCalculator() {
 
   return (
     <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-6 space-y-5">
-      <h3 className="text-[#c9a227] font-bold text-lg">EV Calculator</h3>
+      <h3 className="text-[#c9a227] font-bold text-lg">{copy.heading}</h3>
 
       <div className="grid grid-cols-1 gap-4">
         <div>
-          <label className="block text-sm text-[#9db89f] mb-1">Your Equity (%)</label>
+          <label className="block text-sm text-[#9db89f] mb-1">{copy.equity}</label>
           <input
             type="range" min={0} max={100} value={equity}
             onChange={e => setEquity(Number(e.target.value))}
@@ -28,7 +30,7 @@ export function EVCalculator() {
           <div className="text-[#f0ebe0] font-mono text-center mt-1">{equity}%</div>
         </div>
         <div>
-          <label className="block text-sm text-[#9db89f] mb-1">Pot Size ($)</label>
+          <label className="block text-sm text-[#9db89f] mb-1">{copy.potSize}</label>
           <input
             type="range" min={10} max={500} value={potSize}
             onChange={e => setPotSize(Number(e.target.value))}
@@ -37,7 +39,7 @@ export function EVCalculator() {
           <div className="text-[#f0ebe0] font-mono text-center mt-1">${potSize}</div>
         </div>
         <div>
-          <label className="block text-sm text-[#9db89f] mb-1">Your Call/Bet Amount (0 = check/call on last street)</label>
+          <label className="block text-sm text-[#9db89f] mb-1">{copy.callBetAmount}</label>
           <input
             type="range" min={0} max={400} value={betSize}
             onChange={e => setBetSize(Number(e.target.value))}
@@ -55,24 +57,24 @@ export function EVCalculator() {
         </div>
         <hr className="border-[#2a4a30]" />
         <div className="flex justify-between items-center">
-          <span className="text-[#9db89f]">EV of calling/continuing:</span>
+          <span className="text-[#9db89f]">{copy.evCalling}</span>
           <span className={`font-bold text-xl font-mono ${evCall >= 0 ? 'text-[#4ade80]' : 'text-[#f87171]'}`}>
             {evCall >= 0 ? '+' : ''}${evCall.toFixed(2)}
           </span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-[#9db89f]">EV of folding:</span>
+          <span className="text-[#9db89f]">{copy.evFolding}</span>
           <span className="text-[#9db89f] font-mono">$0.00</span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-[#9db89f]">EV advantage of calling:</span>
+          <span className="text-[#9db89f]">{copy.evAdvantage}</span>
           <span className={`font-bold font-mono ${evDiff >= 0 ? 'text-[#4ade80]' : 'text-[#f87171]'}`}>
             {evDiff >= 0 ? '+' : ''}${evDiff.toFixed(2)}
           </span>
         </div>
         {betSize > 0 && (
           <div className="flex justify-between items-center text-sm">
-            <span className="text-[#9db89f]">If bluffing, need villain to fold:</span>
+            <span className="text-[#9db89f]">{copy.bluffNeedsFold}</span>
             <span className="text-[#e03535] font-mono">{bluffBreakEven.toFixed(1)}%</span>
           </div>
         )}
@@ -85,7 +87,7 @@ export function EVCalculator() {
           ? 'bg-red-900/30 border-red-600 text-red-400'
           : 'bg-slate-800 border-slate-600 text-slate-300'
       }`}>
-        {evCall > 0 ? '✓ Calling is +EV' : evCall < 0 ? '✗ Calling is -EV (fold is better)' : '= Break even'}
+        {evCall > 0 ? copy.positive : evCall < 0 ? copy.negative : copy.breakEven}
       </div>
     </div>
   );

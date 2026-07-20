@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../i18n/LocaleProvider';
 
 const RANKS = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'] as const;
 
@@ -36,6 +37,7 @@ export function RangeGrid({
   title,
   compact = false,
 }: RangeGridProps) {
+  const copy = useCopy();
   const [internalSelected, setInternalSelected] = useState<Set<string>>(new Set());
   const [isDragging, setIsDragging] = useState(false);
   const [dragMode, setDragMode] = useState<'add' | 'remove'>('add');
@@ -135,27 +137,27 @@ export function RangeGrid({
       <div className="flex gap-3 text-xs text-[#9db89f] mt-1">
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 bg-purple-900/60 border border-purple-700 rounded-sm" />
-          <span>Pairs</span>
+          <span>{copy.tools.rangeGrid.pairs}</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 bg-blue-900/40 border border-blue-800 rounded-sm" />
-          <span>Suited</span>
+          <span>{copy.tools.rangeGrid.suited}</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 bg-slate-800/60 border border-slate-700 rounded-sm" />
-          <span>Offsuit</span>
+          <span>{copy.tools.rangeGrid.offsuit}</span>
         </div>
         {(highlightHands || selected.size > 0) && (
           <div className="flex items-center gap-1">
             <div className="w-3 h-3 bg-amber-500 border border-amber-300 rounded-sm" />
-            <span>Selected</span>
+            <span>{copy.tools.rangeGrid.selected}</span>
           </div>
         )}
       </div>
 
       {mode === 'interactive' && selected.size > 0 && (
         <div className="text-xs text-[#c9a227] mt-1">
-          {selected.size} hand{selected.size !== 1 ? 's' : ''} selected
+          {copy.tools.rangeGrid.selectedHands(selected.size)}
         </div>
       )}
     </div>
