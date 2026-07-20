@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { MODULES } from '../data/modules';
+import { getModules } from '../data/modules';
+import { useCopy, useLocale } from '../i18n/LocaleProvider';
 
 type TermEntry = {
   term: string;
@@ -11,13 +12,16 @@ type TermEntry = {
 };
 
 export function Reference() {
+  const { locale } = useLocale();
+  const copy = useCopy();
+  const modules = getModules(locale);
   const [search, setSearch] = useState('');
   const [filterModule, setFilterModule] = useState<string | null>(null);
 
   const allTerms = useMemo<TermEntry[]>(() => {
     const seen = new Set<string>();
     const terms: TermEntry[] = [];
-    for (const m of MODULES) {
+    for (const m of modules) {
       for (const l of m.lessons) {
         for (const kt of l.keyTerms) {
           const key = kt.term.toLowerCase();
@@ -35,8 +39,8 @@ export function Reference() {
         }
       }
     }
-    return terms.sort((a, b) => a.term.localeCompare(b.term));
-  }, []);
+    return terms.sort((a, b) => a.term.localeCompare(b.term, locale === 'zh' ? 'zh-CN' : 'en-US'));
+  }, [modules, locale]);
 
   const filtered = useMemo(() => {
     return allTerms.filter(t => {
@@ -56,20 +60,19 @@ export function Reference() {
       if (!map.has(letter)) map.set(letter, []);
       map.get(letter)!.push(t);
     }
-    return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b));
-  }, [filtered]);
+    return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b, locale === 'zh' ? 'zh-CN' : 'en-US'));
+  }, [filtered, locale]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#f0ebe0] mb-2">📖 Reference Glossary</h1>
+        <h1 className="text-3xl font-bold text-[#f0ebe0] mb-2">{copy.reference.heading}</h1>
         <p className="text-[#9db89f]">
-          All key terms from the MPT Academy curriculum — searchable and filterable.
+          {copy.reference.subheading}
         </p>
         <div className="mt-3 text-sm text-[#9db89f]">
-          <span className="text-[#c9a227] font-bold">{allTerms.length}</span> terms across{' '}
-          <span className="text-[#c9a227] font-bold">{MODULES.length}</span> modules
+          {copy.reference.totals(allTerms.length, modules.length)}
         </div>
       </div>
 
@@ -77,7 +80,7 @@ export function Reference() {
       <div className="mb-4">
         <input
           type="text"
-          placeholder="Search terms or definitions..."
+          placeholder={copy.reference.searchPlaceholder}
           value={search}
           onChange={e => setSearch(e.target.value)}
           className="w-full bg-[#162b1a] border border-[#2a4a30] rounded-lg px-4 py-2.5 text-[#f0ebe0] placeholder-[#9db89f] focus:outline-none focus:border-[#c9a227] text-sm"
@@ -94,9 +97,9 @@ export function Reference() {
               : 'text-[#9db89f] border-[#2a4a30] hover:border-[#c9a227]/50'
           }`}
         >
-          All modules
+          {copy.reference.allModules}
         </button>
-        {MODULES.map(m => (
+        {modules.map(m => (
           <button
             key={m.id}
             onClick={() => setFilterModule(prev => (prev === m.id ? null : m.id))}
@@ -119,12 +122,7 @@ export function Reference() {
       {/* Results count */}
       {(search || filterModule) && (
         <div className="mb-4 text-sm text-[#9db89f]">
-          {filtered.length} result{filtered.length !== 1 ? 's' : ''}
-          {search && (
-            <>
-              {' '}for "<span className="text-[#f0ebe0]">{search}</span>"
-            </>
-          )}
+          {copy.reference.resultCount(filtered.length, search)}
         </div>
       )}
 
@@ -133,7 +131,7 @@ export function Reference() {
         {grouped.length === 0 && (
           <div className="text-center py-12 text-[#9db89f]">
             <div className="text-4xl mb-3">🔍</div>
-            <p>No terms found. Try a different search.</p>
+            <p>{copy.reference.noTerms}</p>
           </div>
         )}
         {grouped.map(([letter, terms]) => (

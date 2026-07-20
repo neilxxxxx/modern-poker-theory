@@ -1,22 +1,25 @@
 import { useParams, Link } from 'react-router-dom';
 import { getModule } from '../data/modules';
-import { QUIZZES } from '../data/quizzes';
+import { getQuiz } from '../data/quizzes';
+import { useCopy, useLocale } from '../i18n/LocaleProvider';
 import { useProgressStore } from '../store/progressStore';
 import { QuizEngine } from '../components/quiz/QuizEngine';
 
 export function Quiz() {
   const { moduleId } = useParams<{ moduleId: string }>();
+  const { locale } = useLocale();
+  const copy = useCopy();
   const { completedLessons } = useProgressStore();
 
-  const module = getModule(moduleId ?? '');
-  const questions = QUIZZES[moduleId ?? ''] ?? [];
+  const module = getModule(locale, moduleId ?? '');
+  const questions = getQuiz(locale, moduleId ?? '');
 
   if (!module) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <div className="text-6xl mb-4">😕</div>
-        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">Module not found</h1>
-        <Link to="/learn" className="text-[#c9a227] hover:underline">← Back to modules</Link>
+        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">{copy.quiz.moduleNotFound}</h1>
+        <Link to="/learn" className="text-[#c9a227] hover:underline">{copy.common.backToModules}</Link>
       </div>
     );
   }
@@ -28,12 +31,12 @@ export function Quiz() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <div className="text-6xl mb-4">📚</div>
-        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">Finish the lessons first!</h1>
+        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">{copy.quiz.finishLessonsFirst}</h1>
         <p className="text-[#9db89f] mb-6">
-          Complete all {module.lessons.length} lessons before taking the quiz.
+          {copy.quiz.finishLessonsBody(module.lessons.length)}
         </p>
         <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-4 mb-6">
-          <p className="text-[#9db89f] text-sm mb-3">Remaining lessons:</p>
+          <p className="text-[#9db89f] text-sm mb-3">{copy.quiz.remainingLessons}</p>
           <ul className="space-y-1">
             {remaining.map(l => (
               <li key={l.id} className="text-[#f0ebe0] text-sm">• {l.title}</li>
@@ -44,7 +47,7 @@ export function Quiz() {
           to={`/learn/${moduleId}`}
           className="px-6 py-3 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-xl transition-colors inline-block"
         >
-          Continue Lessons →
+          {copy.quiz.continueLessons}
         </Link>
       </div>
     );
@@ -54,8 +57,8 @@ export function Quiz() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <div className="text-6xl mb-4">🚧</div>
-        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">Quiz coming soon!</h1>
-        <Link to="/learn" className="text-[#c9a227] hover:underline">← Back to modules</Link>
+        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">{copy.quiz.comingSoon}</h1>
+        <Link to="/learn" className="text-[#c9a227] hover:underline">{copy.common.backToModules}</Link>
       </div>
     );
   }
@@ -65,9 +68,9 @@ export function Quiz() {
       {/* Quiz header */}
       <div className="mb-8 text-center">
         <div className="text-4xl mb-2">{module.icon}</div>
-        <h1 className="text-[#f0ebe0] text-2xl font-bold">{module.title} — Quiz</h1>
+        <h1 className="text-[#f0ebe0] text-2xl font-bold">{copy.quiz.headerTitle(module.title)}</h1>
         <p className="text-[#9db89f] text-sm mt-1">
-          {questions.length} questions · Pass with 70%+ to complete the module
+          {copy.quiz.headerSubtitle(questions.length)}
         </p>
       </div>
 

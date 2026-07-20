@@ -1,23 +1,27 @@
 import { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { MODULES, getModule } from '../data/modules';
+import { getModule, getModules } from '../data/modules';
+import { useCopy, useLocale } from '../i18n/LocaleProvider';
 import { useProgressStore } from '../store/progressStore';
 import { LessonContent } from '../components/lessons/LessonContent';
 
 export function Lesson() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const navigate = useNavigate();
+  const { locale } = useLocale();
+  const copy = useCopy();
+  const modules = getModules(locale);
   const { completedLessons, completeLesson, isModuleComplete } = useProgressStore();
 
-  const module = getModule(moduleId ?? '');
+  const module = getModule(locale, moduleId ?? '');
   const [activeLessonIndex, setActiveLessonIndex] = useState(0);
 
   if (!module) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <div className="text-6xl mb-4">😕</div>
-        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">Module not found</h1>
-        <Link to="/learn" className="text-[#c9a227] hover:underline">← Back to modules</Link>
+        <h1 className="text-[#f0ebe0] text-2xl font-bold mb-4">{copy.common.moduleNotFound}</h1>
+        <Link to="/learn" className="text-[#c9a227] hover:underline">{copy.common.backToModules}</Link>
       </div>
     );
   }
@@ -26,6 +30,8 @@ export function Lesson() {
   const isComplete = completedLessons.includes(lesson.id);
   const allLessonsComplete = module.lessons.every(l => completedLessons.includes(l.id));
   const moduleComplete = isModuleComplete(moduleId ?? '');
+  const moduleIndex = modules.findIndex(m => m.id === module.id);
+  const previousModule = moduleIndex > 0 ? modules[moduleIndex - 1] : null;
 
   function markComplete() {
     if (!isComplete) {
@@ -38,11 +44,17 @@ export function Lesson() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function goToPreviousModule() {
+    if (!previousModule) return;
+    setActiveLessonIndex(0);
+    navigate(`/learn/${previousModule.id}`);
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-[#9db89f] mb-6">
-        <Link to="/learn" className="hover:text-[#c9a227]">Modules</Link>
+        <Link to="/learn" className="hover:text-[#c9a227]">{copy.lesson.modulesBreadcrumb}</Link>
         <span>›</span>
         <span>{module.icon} {module.title}</span>
         <span>›</span>
@@ -92,11 +104,11 @@ export function Lesson() {
                       : 'bg-[#c9a227] hover:bg-[#e8c347] text-black'
                   }`}
                 >
-                  {moduleComplete ? '✓ Quiz Passed' : 'Take Module Quiz →'}
+                  {moduleComplete ? copy.lesson.quizPassed : copy.lesson.takeModuleQuiz}
                 </Link>
               ) : (
                 <div className="text-xs text-[#9db89f] text-center bg-[#0d1f13] rounded-lg px-2 py-2 border border-[#2a4a30]">
-                  Complete all {module.lessons.length} lessons to unlock quiz
+                  {copy.lesson.unlockQuiz(module.lessons.length)}
                 </div>
               )}
             </div>
@@ -111,10 +123,10 @@ export function Lesson() {
               <div>
                 <h1 className="text-[#f0ebe0] text-2xl font-bold mb-1">{lesson.title}</h1>
                 <div className="flex items-center gap-3 text-sm text-[#9db89f]">
-                  <span>~{lesson.estimatedMinutes} min</span>
+                  <span>{copy.lesson.minutes(lesson.estimatedMinutes)}</span>
                   <span>·</span>
-                  <span>{lesson.xpReward} XP</span>
-                  {isComplete && <span className="text-[#4ade80]">✓ Completed</span>}
+                  <span>{lesson.xpReward} {copy.common.xp}</span>
+                  {isComplete && <span className="text-[#4ade80]">{copy.lesson.completed}</span>}
                 </div>
               </div>
               <div className="text-3xl shrink-0">{module.icon}</div>
@@ -129,7 +141,7 @@ export function Lesson() {
           {/* Key terms */}
           {lesson.keyTerms.length > 0 && (
             <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-6">
-              <h3 className="text-[#c9a227] font-bold mb-4">📖 Key Terms</h3>
+              <h3 className="text-[#c9a227] font-bold mb-4">{copy.lesson.keyTerms}</h3>
               <div className="space-y-3">
                 {lesson.keyTerms.map(({ term, definition }) => (
                   <div key={term} className="flex gap-3">
@@ -161,39 +173,39 @@ export function Lesson() {
                 onClick={markComplete}
                 className="w-full sm:w-auto px-6 py-2.5 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-lg transition-colors"
               >
-                ✓ Mark Complete (+{lesson.xpReward} XP)
+                {copy.lesson.markComplete(lesson.xpReward)}
               </button>
             ) : activeLessonIndex < module.lessons.length - 1 ? (
               <button
                 onClick={() => goToLesson(activeLessonIndex + 1)}
                 className="w-full sm:w-auto px-6 py-2.5 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-lg transition-colors"
               >
-                Next: {module.lessons[activeLessonIndex + 1].title} →
+                {copy.lesson.nextLesson(module.lessons[activeLessonIndex + 1].title)}
               </button>
             ) : allLessonsComplete ? (
               <Link
                 to={`/quiz/${module.id}`}
                 className="w-full sm:w-auto px-6 py-2.5 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-lg transition-colors text-center"
               >
-                Take Module Quiz →
+                {copy.lesson.takeModuleQuiz}
               </Link>
             ) : null}
           </div>
 
           {/* Module navigation */}
           <div className="flex gap-3 pt-2">
-            {MODULES.findIndex(m => m.id === module.id) > 0 && (
-              <Link
-                to={`/learn/${MODULES[MODULES.findIndex(m => m.id === module.id) - 1].id}`}
+            {previousModule && (
+              <button
+                type="button"
                 className="text-sm text-[#9db89f] hover:text-[#c9a227] transition-colors"
-                onClick={() => { setActiveLessonIndex(0); navigate(`/learn/${MODULES[MODULES.findIndex(m => m.id === module.id) - 1].id}`); }}
+                onClick={goToPreviousModule}
               >
-                ← Previous module
-              </Link>
+                ← {previousModule.title}
+              </button>
             )}
             <div className="flex-1" />
             <Link to="/learn" className="text-sm text-[#9db89f] hover:text-[#c9a227] transition-colors">
-              All modules
+              {copy.lesson.modulesBreadcrumb}
             </Link>
           </div>
         </main>

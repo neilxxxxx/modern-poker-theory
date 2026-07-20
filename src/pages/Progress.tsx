@@ -1,10 +1,16 @@
 import { Link } from 'react-router-dom';
+import { getBadges } from '../data/badges';
+import { getModules } from '../data/modules';
+import { getLocalizedLevelName } from '../data/levels';
+import { useCopy, useLocale } from '../i18n/LocaleProvider';
 import { useProgressStore } from '../store/progressStore';
-import { BADGES } from '../data/badges';
-import { MODULES } from '../data/modules';
 import { getLevelForXP, getNextLevel, LEVELS } from '../types';
 
 export function Progress() {
+  const { locale } = useLocale();
+  const copy = useCopy();
+  const modules = getModules(locale);
+  const badges = getBadges(locale);
   const { xp, xpHistory, unlockedBadges, streakDays, completedLessons, getBestQuizScore, hasPassedQuiz } = useProgressStore();
 
   const level = getLevelForXP(xp);
@@ -12,20 +18,21 @@ export function Progress() {
   const xpIntoLevel = xp - level.requiredXP;
   const xpNeeded = nextLevel ? nextLevel.requiredXP - level.requiredXP : 1;
   const levelProgress = nextLevel ? (xpIntoLevel / xpNeeded) * 100 : 100;
+  const levelName = getLocalizedLevelName(locale, level.level);
 
-  const passedCount = MODULES.filter(m => hasPassedQuiz(m.id)).length;
+  const passedCount = modules.filter(m => hasPassedQuiz(m.id)).length;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-      <h1 className="text-[#f0ebe0] text-3xl font-bold">Your Progress</h1>
+      <h1 className="text-[#f0ebe0] text-3xl font-bold">{copy.progress.heading}</h1>
 
       {/* Stats row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total XP', value: xp.toLocaleString(), color: 'text-[#c9a227]' },
-          { label: 'Modules Complete', value: `${passedCount} / ${MODULES.length}`, color: 'text-[#4ade80]' },
-          { label: 'Day Streak', value: `${streakDays} 🔥`, color: 'text-[#fb923c]' },
-          { label: 'Lessons Done', value: completedLessons.length, color: 'text-blue-400' },
+          { label: copy.progress.stats.totalXp, value: xp.toLocaleString(), color: 'text-[#c9a227]' },
+          { label: copy.progress.stats.modulesComplete, value: `${passedCount} / ${modules.length}`, color: 'text-[#4ade80]' },
+          { label: copy.progress.stats.dayStreak, value: `${streakDays} 🔥`, color: 'text-[#fb923c]' },
+          { label: copy.progress.stats.lessonsDone, value: completedLessons.length, color: 'text-blue-400' },
         ].map(stat => (
           <div key={stat.label} className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-4 text-center">
             <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
@@ -38,11 +45,11 @@ export function Progress() {
       <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl p-6">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <div className="text-[#f0ebe0] font-bold text-lg">Level {level.level}: {level.name}</div>
+            <div className="text-[#f0ebe0] font-bold text-lg">{copy.progress.levelLine(level.level, levelName)}</div>
             <div className="text-[#9db89f] text-sm">
               {nextLevel
-                ? `${xpIntoLevel.toLocaleString()} / ${xpNeeded.toLocaleString()} XP to Level ${nextLevel.level}`
-                : 'Maximum level reached!'}
+                ? copy.progress.xpToLevel(xpIntoLevel.toLocaleString(), xpNeeded.toLocaleString(), nextLevel.level)
+                : copy.progress.maxLevel}
             </div>
           </div>
           <div className="text-4xl">
@@ -72,11 +79,14 @@ export function Progress() {
 
       {/* Badges */}
       <div>
-        <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">Badges ({unlockedBadges.length}/{BADGES.length})</h2>
+        <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">{copy.progress.badges(unlockedBadges.length, badges.length)}</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {BADGES.map(badge => {
+          {badges.map(badge => {
             const unlocked = unlockedBadges.some(b => b.badgeId === badge.id);
             const unlockedData = unlockedBadges.find(b => b.badgeId === badge.id);
+            const unlockedDate = unlockedData
+              ? new Date(unlockedData.unlockedAt).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')
+              : '';
             return (
               <div
                 key={badge.id}
@@ -90,7 +100,7 @@ export function Progress() {
                 <div className="text-[#f0ebe0] text-sm font-bold mb-1">{badge.name}</div>
                 <div className="text-[#9db89f] text-xs leading-snug">
                   {unlocked && unlockedData
-                    ? `Unlocked ${new Date(unlockedData.unlockedAt).toLocaleDateString()}`
+                    ? copy.progress.unlockedOn(unlockedDate)
                     : badge.unlockCondition}
                 </div>
               </div>
@@ -101,9 +111,9 @@ export function Progress() {
 
       {/* Module-by-module progress */}
       <div>
-        <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">Module Progress</h2>
+        <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">{copy.progress.moduleProgress}</h2>
         <div className="space-y-3">
-          {MODULES.map(module => {
+          {modules.map(module => {
             const lessonIds = module.lessons.map(l => l.id);
             const completedCount = lessonIds.filter(id => completedLessons.includes(id)).length;
             const quizScore = getBestQuizScore(module.id);
@@ -116,11 +126,11 @@ export function Progress() {
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[#f0ebe0] font-medium text-sm">{module.title}</span>
-                      {passed && <span className="text-[#4ade80] text-xs">✓ Passed</span>}
+                      {passed && <span className="text-[#4ade80] text-xs">{copy.progress.passed}</span>}
                     </div>
                   </div>
                   <div className="text-right text-xs">
-                    <div className="text-[#9db89f]">Quiz: <span className={`font-bold ${passed ? 'text-[#4ade80]' : 'text-[#9db89f]'}`}>{quizScore > 0 ? `${quizScore}%` : '—'}</span></div>
+                    <div className="text-[#9db89f]">{copy.progress.quizScore} <span className={`font-bold ${passed ? 'text-[#4ade80]' : 'text-[#9db89f]'}`}>{quizScore > 0 ? `${quizScore}%` : '—'}</span></div>
                   </div>
                 </div>
 
@@ -140,7 +150,7 @@ export function Progress() {
                 </div>
 
                 <div className="text-xs text-[#9db89f]">
-                  {completedCount}/{lessonIds.length} lessons
+                  {copy.progress.lessonsProgress(completedCount, lessonIds.length)}
                 </div>
               </div>
             );
@@ -151,12 +161,12 @@ export function Progress() {
       {/* XP History */}
       {xpHistory.length > 0 && (
         <div>
-          <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">Recent XP</h2>
+          <h2 className="text-[#f0ebe0] text-xl font-bold mb-4">{copy.progress.recentXp}</h2>
           <div className="bg-[#162b1a] border border-[#2a4a30] rounded-xl divide-y divide-[#2a4a30]">
             {xpHistory.slice(0, 10).map((event, i) => (
               <div key={i} className="flex items-center justify-between px-4 py-3">
                 <span className="text-[#9db89f] text-sm">{event.reason}</span>
-                <span className="text-[#c9a227] font-bold text-sm">+{event.amount} XP</span>
+                <span className="text-[#c9a227] font-bold text-sm">+{event.amount} {copy.common.xp}</span>
               </div>
             ))}
           </div>
@@ -167,13 +177,13 @@ export function Progress() {
       {completedLessons.length === 0 && (
         <div className="text-center py-10">
           <div className="text-4xl mb-4">🃏</div>
-          <h3 className="text-[#f0ebe0] font-bold text-lg mb-2">Start your journey!</h3>
-          <p className="text-[#9db89f] mb-6">Complete your first lesson to start earning XP.</p>
+          <h3 className="text-[#f0ebe0] font-bold text-lg mb-2">{copy.progress.startJourney}</h3>
+          <p className="text-[#9db89f] mb-6">{copy.progress.startJourneyBody}</p>
           <Link
             to="/learn/module1"
             className="px-6 py-3 bg-[#c9a227] hover:bg-[#e8c347] text-black font-bold rounded-xl transition-colors inline-block"
           >
-            Start Module 1 →
+            {copy.progress.startModule1}
           </Link>
         </div>
       )}

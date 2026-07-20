@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { MODULES } from '../data/modules';
+import { getModules, isModuleUnlocked } from '../data/modules';
+import { useCopy, useLocale } from '../i18n/LocaleProvider';
 import { useProgressStore } from '../store/progressStore';
-import { isModuleUnlocked } from '../data/modules';
 import type { BeltRank } from '../types';
 
 const BELT_COLORS: Record<BeltRank, { border: string; bg: string; text: string }> = {
@@ -13,19 +13,22 @@ const BELT_COLORS: Record<BeltRank, { border: string; bg: string; text: string }
 };
 
 export function Dashboard() {
+  const { locale } = useLocale();
+  const copy = useCopy();
+  const modules = getModules(locale);
   const { completedLessons, hasPassedQuiz } = useProgressStore();
 
-  const passedModules = MODULES.filter(m => hasPassedQuiz(m.id)).map(m => m.id);
+  const passedModules = modules.filter(m => hasPassedQuiz(m.id)).map(m => m.id);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
       <div className="mb-8">
-        <h1 className="text-[#f0ebe0] text-3xl font-bold mb-2">Learning Modules</h1>
-        <p className="text-[#9db89f]">Complete modules in order. Each quiz unlocks the next module.</p>
+        <h1 className="text-[#f0ebe0] text-3xl font-bold mb-2">{copy.dashboard.heading}</h1>
+        <p className="text-[#9db89f]">{copy.dashboard.subheading}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {MODULES.map((module, index) => {
+        {modules.map((module, index) => {
           const lessonIds = module.lessons.map(l => l.id);
           const completedCount = lessonIds.filter(id => completedLessons.includes(id)).length;
           const passed = hasPassedQuiz(module.id);
@@ -49,7 +52,7 @@ export function Dashboard() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h2 className="text-[#f0ebe0] font-bold text-lg leading-tight">{module.title}</h2>
-                      {passed && <span className="text-[#4ade80] text-sm">✓ Complete</span>}
+                      {passed && <span className="text-[#4ade80] text-sm">{copy.dashboard.completeLabel}</span>}
                       {!unlocked && <span className="text-[#9db89f] text-sm">🔒</span>}
                     </div>
                     <p className="text-[#9db89f] text-sm mt-1">{module.tagline}</p>
@@ -59,10 +62,10 @@ export function Dashboard() {
                 <div className="flex items-center gap-3 text-xs text-[#9db89f]">
                   <span>{module.weekEquivalent}</span>
                   <span>·</span>
-                  <span>{module.lessons.length} lessons</span>
+                  <span>{copy.dashboard.lessonsCount(module.lessons.length)}</span>
                   <span>·</span>
                   <span className={`border rounded px-1.5 py-0.5 ${belt.border} ${belt.bg} ${belt.text}`}>
-                    {module.belt} belt
+                    {copy.belts[module.belt]}
                   </span>
                 </div>
               </div>
@@ -77,7 +80,7 @@ export function Dashboard() {
                     />
                   </div>
                   <span className="text-xs text-[#9db89f] whitespace-nowrap">
-                    {passed ? 'Done!' : `${completedCount}/${lessonIds.length}`}
+                    {passed ? copy.common.done : `${completedCount}/${lessonIds.length}`}
                   </span>
                 </div>
               </div>
@@ -89,7 +92,7 @@ export function Dashboard() {
                     to={`/learn/${module.id}`}
                     className="flex-1 py-2 bg-[#0d1f13] hover:bg-[#2a4a30] border border-[#2a4a30] hover:border-[#c9a227]/50 text-[#f0ebe0] text-sm font-medium rounded-lg text-center transition-colors"
                   >
-                    {completedCount === 0 ? 'Start' : completedCount === lessonIds.length ? 'Review' : 'Continue'} →
+                    {completedCount === 0 ? copy.dashboard.start : completedCount === lessonIds.length ? copy.dashboard.review : copy.dashboard.continue} →
                   </Link>
                   {completedCount === lessonIds.length && (
                     <Link
@@ -100,7 +103,7 @@ export function Dashboard() {
                           : 'bg-[#c9a227] hover:bg-[#e8c347] text-black'
                       }`}
                     >
-                      {passed ? '✓ Retake Quiz' : 'Take Quiz →'}
+                      {passed ? copy.dashboard.retakeQuiz : copy.dashboard.takeQuiz}
                     </Link>
                   )}
                 </div>
@@ -109,7 +112,7 @@ export function Dashboard() {
               {!unlocked && (
                 <div className="px-5 pb-5">
                   <div className="text-xs text-[#9db89f] bg-[#0d1f13] rounded-lg px-3 py-2 border border-[#2a4a30]">
-                    🔒 Complete Module {index} to unlock
+                    {copy.dashboard.unlockMessage(index)}
                   </div>
                 </div>
               )}
