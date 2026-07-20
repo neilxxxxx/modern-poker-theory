@@ -1,0 +1,21 @@
+src/data/quizzes.ts
+  s_a42fb8acae75d5::t_e3816961322460 775
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "2b120c3d09c355999b09decb5057d0dfdd59bce9",
+  "prompts": {},
+  "logical_commit_id": "2b120c3d09c355999b09decb5057d0dfdd59bce9",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 1677
+    }
+  }
+}
