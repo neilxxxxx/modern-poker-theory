@@ -1,0 +1,33 @@
+server/cli/createInvites.js
+  s_a42fb8acae75d5::t_b6bcf901730fcd 1-38
+server/cli/backupDb.js
+  s_a42fb8acae75d5::t_c673d41a6887d2 1-22
+server/tests/backup.test.js
+  s_a42fb8acae75d5::t_5c3443f077dd8b 1-22
+server/security.js
+  s_a42fb8acae75d5::t_f7c1655eb03fd3 1-40
+server/repositories/invites.js
+  s_a42fb8acae75d5::t_ccc66e575a3fef 1-23
+server/tests/security-invites.test.js
+  s_a42fb8acae75d5::t_5361a140691311 38-42
+  s_a42fb8acae75d5::t_6f2ff86f7bc8e2 1-37,43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "a9298ecb0cb7c4a44365ce35a7e9774d03b03e2b",
+  "prompts": {},
+  "logical_commit_id": "a9298ecb0cb7c4a44365ce35a7e9774d03b03e2b",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 376,
+      "total_deletions": 20
+    }
+  }
+}
