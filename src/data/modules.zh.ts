@@ -75,7 +75,7 @@ export const ZH_MODULES: Module[] = [
             tableData: {
               headers: ['排名', '名称', '示例', '出现频率'],
               rows: [
-                ['1 (Best)', '皇家同花顺', 'A♠ K♠ Q♠ J♠ T♠', '极其罕见'],
+                ['1（最好）', '皇家同花顺', 'A♠ K♠ Q♠ J♠ T♠', '极其罕见'],
                 ['2', '同花顺', '9♥ 8♥ 7♥ 6♥ 5♥', '非常罕见'],
                 ['3', '四条（Quads）', 'K♠ K♥ K♦ K♣ Q♠', '罕见'],
                 ['4', '葫芦', 'J♠ J♥ J♦ 9♠ 9♥', '不常见'],
@@ -84,7 +84,7 @@ export const ZH_MODULES: Module[] = [
                 ['7', '三条（Trips）', 'T♠ T♥ T♦ K♠ 7♣', '中等'],
                 ['8', '两对', 'A♠ A♥ 8♦ 8♣ K♠', '常见'],
                 ['9', '一对', 'Q♠ Q♥ 9♦ 7♣ 3♠', '非常常见'],
-                ['10 (Worst)', '高牌', 'A♠ K♥ J♦ 7♣ 3♠', '最常见'],
+                ['10（最差）', '高牌', 'A♠ K♥ J♦ 7♣ 3♠', '最常见'],
               ],
             },
           },
@@ -126,10 +126,10 @@ export const ZH_MODULES: Module[] = [
             tableData: {
               headers: ['街', '亮出的牌', '发生什么'],
               rows: [
-                ['Preflop', '无（发 2 张底牌）', '玩家收到 2 张私有牌。小盲和大盲投入强制盲注。行动按顺序绕桌进行。'],
-                ['Flop', '3 张公共牌', '3 张牌正面朝上发出。进入另一轮下注。'],
-                ['Turn', '第 4 张公共牌', '再加入 1 张牌。下注额变大（在限注扑克中）。进入另一轮下注。'],
-                ['River', '第 5 张公共牌', '最后一张牌。最后一轮下注。如果多名玩家仍在牌局中，则摊牌。'],
+                ['翻牌前（Preflop）', '无（发 2 张底牌）', '玩家收到 2 张私有牌。小盲和大盲投入强制盲注。行动按顺序绕桌进行。'],
+                ['翻牌（Flop）', '3 张公共牌', '3 张牌正面朝上发出。进入另一轮下注。'],
+                ['转牌（Turn）', '第 4 张公共牌', '再加入 1 张牌。下注额变大（在限注扑克中）。进入另一轮下注。'],
+                ['河牌（River）', '第 5 张公共牌', '最后一张牌。最后一轮下注。如果多名玩家仍在牌局中，则摊牌。'],
               ],
             },
           },
@@ -158,7 +158,7 @@ export const ZH_MODULES: Module[] = [
           { term: '位置', definition: '你相对于庄位按钮的座位——决定下注顺序' },
           { term: '按钮位（BTN）', definition: '庄家位置；翻牌后最后行动——最有力的座位' },
           { term: '盲位', definition: '小盲（SB）和大盲（BB）——推动行动的强制下注' },
-          { term: 'UTG (Under the Gun)', definition: '翻牌前第一个行动的玩家——最弱位置' },
+          { term: '枪口位（UTG, Under the Gun）', definition: '翻牌前第一个行动的玩家——最弱位置' },
         ],
         sections: [
           {
@@ -176,12 +176,12 @@ export const ZH_MODULES: Module[] = [
               headers: ['位置', '缩写', '翻牌后何时行动', '强度'],
               rows: [
                 ['按钮位', 'BTN', '最后（最好）', '★★★★★'],
-                ['Cutoff', 'CO', '倒数第二', '★★★★☆'],
-                ['Hijack', 'HJ', '倒数第三', '★★★☆☆'],
-                ['Lojack', 'LJ', '倒数第四', '★★☆☆☆'],
-                ['Under the Gun +2', 'UTG+2', '前位', '★★☆☆☆'],
-                ['Under the Gun +1', 'UTG+1', '前位', '★★☆☆☆'],
-                ['Under the Gun', 'UTG', '第一（最差）', '★☆☆☆☆'],
+                ['关煞位（Cutoff）', 'CO', '倒数第二', '★★★★☆'],
+                ['劫持位（Hijack）', 'HJ', '倒数第三', '★★★☆☆'],
+                ['低劫持位（Lojack）', 'LJ', '倒数第四', '★★☆☆☆'],
+                ['枪口位 +2（Under the Gun +2）', 'UTG+2', '前位', '★★☆☆☆'],
+                ['枪口位 +1（Under the Gun +1）', 'UTG+1', '前位', '★★☆☆☆'],
+                ['枪口位（Under the Gun）', 'UTG', '第一（最差）', '★☆☆☆☆'],
                 ['小盲', 'SB', '翻牌前倒数第二，翻牌后第一', '★☆☆☆☆'],
                 ['大盲', 'BB', '翻牌前最后，翻牌后第二', '★★☆☆☆'],
               ],
@@ -671,7 +671,7 @@ export const ZH_MODULES: Module[] = [
             type: 'table',
             content: '常见听牌类型及其权益近似值：',
             tableData: {
-              headers: ['听牌类型', 'Outs', '翻牌 → 河牌（×4）', '转牌 → 河牌（×2）'],
+              headers: ['听牌类型', '出牌数（outs）', '翻牌 → 河牌（×4）', '转牌 → 河牌（×2）'],
               rows: [
                 ['同花听牌', '9', '~36%', '~18%'],
                 ['两头顺听牌（OESD）', '8', '~32%', '~16%'],
@@ -686,7 +686,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'warning',
-            content: '**脏 Outs：谨慎计算你数的牌**\n\n并非所有 outs 都是干净的。“脏 out”会完成你的听牌，但同时让对手形成更强的牌。\n\n示例：你在 K♠Q♠3♦ 牌面持有 T♠9♠。你有同花听牌（9 张 outs）。但能完成你顺子的 J，也会让持有 AJ 或 JT 的对手形成更强顺子。这个 J 对顺子来说是脏 out，虽然对同花仍然是干净 out。\n\n另外：如果你在听两对，而对手有葫芦听牌，你的一些两对 outs 也会提升他们的牌力。在这些情况下要下调 out 数量。',
+            content: '**脏出牌（dirty outs）：谨慎计算你数的牌**\n\n并非所有 outs 都是干净的。“脏 out”会完成你的听牌，但同时让对手形成更强的牌。\n\n示例：你在 K♠Q♠3♦ 牌面持有 T♠9♠。你有同花听牌（9 张 outs）。但能完成你顺子的 J，也会让持有 AJ 或 JT 的对手形成更强顺子。这个 J 对顺子来说是脏 out，虽然对同花仍然是干净 out。\n\n另外：如果你在听两对，而对手有葫芦听牌，你的一些两对 outs 也会提升他们的牌力。在这些情况下要下调 out 数量。',
           },
           {
             type: 'scenario',
@@ -859,7 +859,7 @@ export const ZH_MODULES: Module[] = [
                 ['60BB', '标准锦标赛深度', '高牌手牌、对子、3-bet 底池更重要'],
                 ['40BB', '压力增加', '打光筹码门槛变化，价值牌更强'],
                 ['25BB', '再全下筹码深度', '开池尺度重要，全下压力增加'],
-                ['15BB', 'Push/fold 模式', '高牌、口袋对子、阻断牌'],
+                ['15BB', '全下/弃牌（push/fold）模式', '高牌、口袋对子、阻断牌'],
                 ['<10BB', '全下/弃牌紧急模式', '任何合理权益 + 弃牌权益'],
               ],
             },
@@ -920,12 +920,12 @@ export const ZH_MODULES: Module[] = [
             tableData: {
               headers: ['位置', '开池 %', '示例手牌'],
               rows: [
-                ['UTG (Under the Gun)', '~14%', 'TT+, AJs+, AQo+, KQs, QJs（最紧 — 还有 5 名玩家待行动）'],
-                ['MP (Middle Position)', '~18%', '99+, ATs+, AJo+, KJs+, QJs（略宽）'],
-                ['CO (Cutoff)', '~25%', '77+, A8s+, A9o+, KTs+, QTs+, JTs（位置更好，因此更宽）'],
-                ['BTN (Button)', '~40%', '22+, A2s+, A5o+, K7s+, Q8s+, J8s+, T8s+, 97s+, 87s（非常宽 — 最佳位置）'],
-                ['SB (Small Blind)', '~40%（加注或弃牌）', '类似 BTN 范围，但面对强前位开池更紧；使用加注或弃牌策略，避免跛入'],
-                ['BB (Big Blind)', '面对 BTN 防守 ~45-55%', '由于价格优势宽范围跟注：22+、大多数同花牌、许多非同花 Broadway（已支付 1BB）'],
+                ['枪口位（UTG, Under the Gun）', '~14%', 'TT+, AJs+, AQo+, KQs, QJs（最紧 — 还有 5 名玩家待行动）'],
+                ['中位（MP, Middle Position）', '~18%', '99+, ATs+, AJo+, KJs+, QJs（略宽）'],
+                ['关煞位（CO, Cutoff）', '~25%', '77+, A8s+, A9o+, KTs+, QTs+, JTs（位置更好，因此更宽）'],
+                ['按钮位（BTN, Button）', '~40%', '22+, A2s+, A5o+, K7s+, Q8s+, J8s+, T8s+, 97s+, 87s（非常宽 — 最佳位置）'],
+                ['小盲（SB, Small Blind）', '~40%（加注或弃牌）', '类似 BTN 范围，但面对强前位开池更紧；使用加注或弃牌策略，避免跛入'],
+                ['大盲（BB, Big Blind）', '面对 BTN 防守 ~45-55%', '由于价格优势宽范围跟注：22+、大多数同花牌、许多非同花 Broadway（已支付 1BB）'],
               ],
             },
           },
@@ -1679,7 +1679,7 @@ export const ZH_MODULES: Module[] = [
                 ['可玩性', '翻后决策容易', '反向隐含赔率、尴尬场景'],
                 ['花色强度', '同花手牌', '非同花手牌'],
                 ['连贯性', '连张手牌', '不连贯手牌'],
-                ['Blockers', '阻断对手坚果牌', '阻断对手弃牌'],
+                ['阻断牌（blockers）', '阻断对手坚果牌', '阻断对手弃牌'],
               ],
             },
           },
@@ -1941,7 +1941,7 @@ export const ZH_MODULES: Module[] = [
                 ['跟踪 EV，而不只是结果', '好决策 + 坏波动仍会体现在 EV 中'],
                 ['复盘手牌 — 赢的和输的都复盘', '赢下的手牌也有漏洞；你需要找出它们'],
                 ['不要因为一次 heater 就升级', '300BB 的上风波动在正常波动范围内'],
-                ['不要追损', 'Tilt 会复合错误 — 它是螺旋下滑'],
+                ['不要追损', '情绪失控（tilt）会复合错误 — 它是螺旋下滑'],
                 ['区分坏结果和坏决策', '你可以用 AA 输给 72o，这没关系'],
               ],
             },
@@ -2022,7 +2022,7 @@ export const ZH_MODULES: Module[] = [
           { term: '下风期（Downswing）', definition: '尽管打法正确，结果仍持续亏损的一段时期 — 是扑克波动的必然特征' },
           { term: '波动（Variance）', definition: '扑克结果围绕真实胜率的自然起伏 — 是强玩家也可能长期亏损的原因' },
           { term: '试升级（Shot-taking）', definition: '暂时用一部分资金管理（bankroll）升到更高级别，测试自己能否击败该级别' },
-          { term: '破产风险（Risk of ruin）', definition: '在波动修正前输光全部资金管理（bankroll）的概率 — 通过保持足够 buy-ins 来管理' },
+          { term: '破产风险（Risk of ruin）', definition: '在波动修正前输光全部资金管理（bankroll）的概率 — 通过保持足够的买入数量（buy-ins）来管理' },
         ],
         sections: [
           {
@@ -2035,28 +2035,28 @@ export const ZH_MODULES: Module[] = [
             tableData: {
               headers: ['形式', '保守最低值', '推荐值'],
               rows: [
-                ['NL 现金局（线上 6-max）', '20 buy-ins', '30 buy-ins'],
-                ['NL 现金局（现场 full ring）', '20 buy-ins', '25 buy-ins'],
-                ['多桌锦标赛（MTT）', '100 buy-ins', '150-200 buy-ins'],
-                ['Spin & Go / Jackpot 形式', '200 buy-ins', '300+ buy-ins'],
-                ['Sit & Go（9 人桌）', '50 buy-ins', '75 buy-ins'],
+                ['NL 现金局（线上 6-max）', '20 个买入（buy-ins）', '30 个买入（buy-ins）'],
+                ['NL 现金局（现场 full ring）', '20 个买入（buy-ins）', '25 个买入（buy-ins）'],
+                ['多桌锦标赛（MTT）', '100 个买入（buy-ins）', '150-200 个买入（buy-ins）'],
+                ['Spin & Go / Jackpot 形式', '200 个买入（buy-ins）', '300+ 个买入（buy-ins）'],
+                ['Sit & Go（9 人桌）', '50 个买入（buy-ins）', '75 个买入（buy-ins）'],
               ],
             },
           },
           {
             type: 'callout',
             calloutType: 'concept',
-            content: '**为什么下风期正常**\n\n一名稳定赢率 5bb/100 hands 且波动典型的优秀线上现金玩家可能经历：\n• 5 buy-in 下风 — 每年发生多次\n• 10 buy-in 下风 — 每年发生一两次\n• 15 buy-in 下风 — 每 1-2 年发生一次\n\n如果没有 25-30 buy-ins，一次 10 buy-in 下风就会迫使你降级 — 打断游戏选择、信心和节奏。**资金管理（bankroll）的存在是为了吸收波动，而不是被全部拿去冒险。**',
+            content: '**为什么下风期正常**\n\n一名稳定赢率 5bb/100 hands 且波动典型的优秀线上现金玩家可能经历：\n• 5 个买入（buy-ins） 下风 — 每年发生多次\n• 10 个买入（buy-ins） 下风 — 每年发生一两次\n• 15 个买入（buy-ins） 下风 — 每 1-2 年发生一次\n\n如果没有 25-30 个买入（buy-ins），一次 10 个买入（buy-ins） 下风就会迫使你降级 — 打断游戏选择、信心和节奏。**资金管理（bankroll）的存在是为了吸收波动，而不是被全部拿去冒险。**',
           },
           {
             type: 'step-list',
             content: '试升级协议 — 如何负责任地升级：',
             steps: [
-              '**建立资金管理（bankroll）** — 在尝试下一级别前，当前级别拥有 30+ buy-ins。',
-              '**设置试升级限额** — 为试升级精确分配 5 buy-ins。如果输掉它们，立即降回原级别，不争辩。',
-              '**保持安全垫** — 在当前（较低）级别保留 20+ buy-ins 作为后备。升级不意味着放弃当前游戏。',
+              '**建立资金管理（bankroll）** — 在尝试下一级别前，当前级别拥有 30+ 个买入（buy-ins）。',
+              '**设置试升级限额** — 为试升级精确分配 5 个买入（buy-ins）。如果输掉它们，立即降回原级别，不争辩。',
+              '**保持安全垫** — 在当前（较低）级别保留 20+ 个买入（buy-ins）作为后备。升级不意味着放弃当前游戏。',
               '**20+ 场 session 后评估** — 更少场次的结果没有意义。给样本量时间发展，再宣布成功或失败。',
-              '**重复** — 如果试升级成功，并且你在新级别有 30 buy-ins，那就是你的基础。如果没有，就在低级别补充资金再试。',
+              '**重复** — 如果试升级成功，并且你在新级别有 30 个买入（buy-ins），那就是你的基础。如果没有，就在低级别补充资金再试。',
             ],
           },
           {
@@ -2150,7 +2150,7 @@ export const ZH_MODULES: Module[] = [
         estimatedMinutes: 10,
         xpReward: 20,
         keyTerms: [
-          { term: 'Push/fold', definition: '短筹码（<15BB）时使用的翻前策略，唯一选项是全下或弃牌' },
+          { term: '全下/弃牌（push/fold）', definition: '短筹码（<15BB）时使用的翻前策略，唯一选项是全下或弃牌' },
           { term: '纳什推牌范围（Nash push range）', definition: '在给定筹码深度、面对不可剥削跟注范围时，每个位置应全下以最大化 EV 的数学求解手牌集合' },
           { term: '跟注范围（Calling range）', definition: '应跟注全下的手牌集合 — 比 push 范围更紧，因为跟注承担淘汰风险，而主动全下施加弃牌权益压力' },
           { term: 'ICM 压力（ICM pressure）', definition: '独立筹码模型压力 — 锦标赛语境中 chip EV ≠ dollar EV，使玩家在泡沫期或奖金跳跃附近收紧范围' },
@@ -2248,22 +2248,22 @@ export const ZH_MODULES: Module[] = [
       },
       {
         id: 'module9-lesson4',
-        title: '心态游戏与防 Tilt',
+        title: '心态游戏与防情绪失控（tilt）',
         estimatedMinutes: 10,
         xpReward: 20,
         keyTerms: [
-          { term: 'Tilt', definition: '情绪或认知受损，导致在牌桌上做出次优决策的状态 — 常由 bad beats、coolers 或长期亏损触发' },
-          { term: 'A-game', definition: '你最佳的决策状态 — 专注、思维清晰，并最优执行策略时的状态' },
-          { term: 'C-game', definition: '你最差的决策状态 — 情绪受损、系统性犯错，常由 tilt、疲劳或挫败触发' },
+          { term: '情绪失控（tilt）', definition: '情绪或认知受损，导致在牌桌上做出次优决策的状态 — 常由 bad beats、coolers 或长期亏损触发' },
+          { term: '最佳状态（A-game）', definition: '你最佳的决策状态 — 专注、思维清晰，并最优执行策略时的状态' },
+          { term: '最差状态（C-game）', definition: '你最差的决策状态 — 情绪受损、系统性犯错，常由 tilt、疲劳或挫败触发' },
           { term: '结果导向思维（Results-oriented thinking）', definition: '根据结果而非过程评价决策 — 扑克中最常见也最有害的认知漏洞' },
           { term: '止损（Stop-loss）', definition: '预先设定的单场亏损上限，触发后当天停止，防止 tilt 驱动的更深亏损' },
         ],
         sections: [
           {
             type: 'table',
-            content: 'Tilt 分类 — 类型、触发因素与行为症状（基于 Jared Tendler 的框架）：',
+            content: '情绪失控（tilt）分类 — 类型、触发因素与行为症状（基于 Jared Tendler 的框架）：',
             tableData: {
-              headers: ['Tilt 类型', '常见触发', '行为症状'],
+              headers: ['情绪失控（tilt）类型', '常见触发', '行为症状'],
               rows: [
                 ['结果 tilt', 'Bad beats、coolers、亏损 session', '打太多手牌，试图"追回"亏损'],
                 ['不公 tilt', '感觉被运气或发牌员欺骗', '过度诈唬、跟注过宽、言语挫败'],
@@ -2277,17 +2277,17 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'concept',
-            content: '**A-game / C-game 模型（Jared Tendler）**\n\n每个玩家都有：\n• 一个 **A-game** — 你能达到的最佳策略执行\n• 一个 **C-game** — 你最差的状态（被 tilt、疲惫、分心损害）\n• 一个 **B-game** — 你完整状态范围的平均水平\n\n心态游戏（mental game）训练不是把 A-game 天花板推得更高，而是**提高 C-game 地板** — 这样即使在糟糕日子里，你也不会因为 tilt、坏决策或情绪化打法漏掉筹码。\n\n优秀玩家与伟大玩家之间最大的财务差距，往往不是 A-game 有多好，而是 C-game 有多差。',
+            content: '**最佳状态/最差状态模型（A-game / C-game，Jared Tendler）**\n\n每个玩家都有：\n• 一个 **最佳状态（A-game）** — 你能达到的最佳策略执行\n• 一个 **最差状态（C-game）** — 你最差的状态（被情绪失控（tilt）、疲惫、分心损害）\n• 一个 **平均状态（B-game）** — 你完整状态范围的平均水平\n\n心态游戏（mental game）训练不是把 A-game 天花板推得更高，而是**提高 C-game 地板** — 这样即使在糟糕日子里，你也不会因为情绪失控（tilt）、坏决策或情绪化打法漏掉筹码。\n\n优秀玩家与伟大玩家之间最大的财务差距，往往不是 A-game 有多好，而是 C-game 有多差。',
           },
           {
             type: 'step-list',
-            content: '防 Tilt 协议：',
+            content: '防情绪失控（tilt）协议：',
             steps: [
-              '**每场 session 前设定止损** — 提前决定："如果我输掉 X 个 buy-ins，今天就结束。" 把这个决定从情绪状态中移除。',
+              '**每场 session 前设定止损** — 提前决定："如果我输掉 X 个买入（buy-ins），今天就结束。" 把这个决定从情绪状态中移除。',
               '**遭遇 bad beat 后，行动前暂停** — 点击或行动前停 30-60 秒。刚才的 bad beat 与下一个决策无关。',
               '**区分决策与结果** — 问："我的决策正确吗？" 一个正确弃牌即使后来被 bad-beat 也仍然正确。用过程而不是结果评价自己。',
               '**使用 session 重置** — 如果你感到 tilt 症状（心率升高、烦躁、打得更快），离开一下。走动、呼吸、重置。只有在决策清晰时再回来。',
-              '**复盘 C-game session** — 在你知道自己 tilt 的 session 后，复盘是什么触发了它。模式识别能让你未来更早发现 tilt。',
+              '**复盘最差状态（C-game）session** — 在你知道自己情绪失控（tilt）的 session 后，复盘是什么触发了它。模式识别能让你未来更早发现 tilt。',
             ],
           },
           {
@@ -2565,7 +2565,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '**Part 2: Derive α* (IP\'s equilibrium bluff density)**\n\nLet α = IP 下注中诈唬所占比例（即 α = bluff combos / total betting combos）。\n\n为了让 OOP 愿意以正概率跟注，OOP 必须在跟注与弃牌之间无差异（无差异原则）。\n\nEV(OOP calls a bet, given fraction α are bluffs):\n  = P(IP bluff | bet) · (P+B) + P(IP value | bet) · (−B)\n  = α(P+B) + (1−α)(−B)\n  = α(P+B) − (1−α)B\n  = αP + αB − B + αB\n  = α(P + 2B) − B\n\nEV(OOP folds) = 0\n\nSetting EV(call) = EV(fold):\n  α(P+2B) − B = 0\n  α* = B/(P+2B)\n\nBluff-to-value ratio: α*/(1−α*) = [B/(P+2B)] / [(P+B)/(P+2B)] = B/(P+B).',
+            content: '**Part 2: Derive α* (IP\'s equilibrium bluff density)**\n\nLet α = IP 下注中诈唬所占比例（即 α = 诈唬组合 / 总下注组合）。\n\n为了让 OOP 愿意以正概率跟注，OOP 必须在跟注与弃牌之间无差异（无差异原则）。\n\nEV(OOP calls a bet, given fraction α are bluffs):\n  = P(IP bluff | bet) · (P+B) + P(IP value | bet) · (−B)\n  = α(P+B) + (1−α)(−B)\n  = α(P+B) − (1−α)B\n  = αP + αB − B + αB\n  = α(P + 2B) − B\n\nEV(OOP folds) = 0\n\nSetting EV(call) = EV(fold):\n  α(P+2B) − B = 0\n  α* = B/(P+2B)\n\n诈唬/价值下注比例（Bluff-to-value ratio）: α*/(1−α*) = [B/(P+2B)] / [(P+B)/(P+2B)] = B/(P+B).',
           },
           {
             type: 'callout',
@@ -2576,14 +2576,14 @@ export const ZH_MODULES: Module[] = [
             type: 'table',
             content: '常见下注尺度下的 MDF 与最优诈唬频率：',
             tableData: {
-              headers: ['下注尺度（pot 的 %）', 'MDF = P/(P+B)', 'Alpha = B/(P+B)', 'Bluff/value ratio = B/(P+B)'],
+              headers: ['下注尺度（pot 的 %）', 'MDF = P/(P+B)', 'Alpha = B/(P+B)', '诈唬/价值下注比例（Bluff/value ratio）= B/(P+B)'],
               rows: [
-                ['25% pot (B = 0.25P)', '80%', '20%', '1 : 4 (20% bluffs)'],
-                ['33% pot (B = 0.33P)', '75%', '25%', '1 : 3 (25% bluffs)'],
-                ['50% pot (B = 0.5P)', '67%', '33%', '1 : 2 (33% bluffs)'],
-                ['75% pot (B = 0.75P)', '57%', '43%', '3 : 4 (43% bluffs)'],
-                ['100% pot (B = P)', '50%', '50%', '1 : 1 (50% bluffs)'],
-                ['150% pot (B = 1.5P)', '40%', '60%', '3 : 2 (60% bluffs)'],
+                ['25% pot (B = 0.25P)', '80%', '20%', '1 : 4 (20% 诈唬)'],
+                ['33% pot (B = 0.33P)', '75%', '25%', '1 : 3 (25% 诈唬)'],
+                ['50% pot (B = 0.5P)', '67%', '33%', '1 : 2 (33% 诈唬)'],
+                ['75% pot (B = 0.75P)', '57%', '43%', '3 : 4 (43% 诈唬)'],
+                ['100% pot (B = P)', '50%', '50%', '1 : 1 (50% 诈唬)'],
+                ['150% pot (B = 1.5P)', '40%', '60%', '3 : 2 (60% 诈唬)'],
               ],
             },
           },
