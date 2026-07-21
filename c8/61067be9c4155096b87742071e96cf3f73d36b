@@ -1,0 +1,31 @@
+server/progressRoutes.js
+  s_a42fb8acae75d5::t_d48aa3736c134c 1-27
+server/repositories/progress.js
+  s_a42fb8acae75d5::t_02d4ca37b13a93 1-54
+server/index.js
+  s_a42fb8acae75d5::t_ef55bcdaf37892 6
+  s_a42fb8acae75d5::t_29642ef67ddf04 16
+server/progressRules.js
+  s_a42fb8acae75d5::t_41e2f0e57be557 1-62
+server/tests/progress-api.test.js
+  s_a42fb8acae75d5::t_89a236ed2f07cd 1-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "c861067be9c4155096b87742071e96cf3f73d36b",
+  "prompts": {},
+  "logical_commit_id": "c861067be9c4155096b87742071e96cf3f73d36b",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 986,
+      "total_deletions": 33
+    }
+  }
+}
