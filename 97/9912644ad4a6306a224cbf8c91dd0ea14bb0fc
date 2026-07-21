@@ -1,0 +1,25 @@
+server/tests/auth-api.test.js
+  s_a42fb8acae75d5::t_b5c89f271e234b 78-109
+server/auth.js
+  s_a42fb8acae75d5::t_70e20351158a7f 27-30
+  s_a42fb8acae75d5::t_04d3550abf1f5d 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "979912644ad4a6306a224cbf8c91dd0ea14bb0fc",
+  "prompts": {},
+  "logical_commit_id": "979912644ad4a6306a224cbf8c91dd0ea14bb0fc",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 756,
+      "total_deletions": 33
+    }
+  }
+}
