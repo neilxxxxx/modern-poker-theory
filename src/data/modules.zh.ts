@@ -2350,7 +2350,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'tip',
-            content: '**各阶段推荐工具：**\n\n• **初学者**：GTO Wizard free tier（训练游戏、范围探索）、Holdem Resources Calculator（免费 Nash push/fold）\n• **中级**：GTO Wizard full subscription（求解器 + 手牌历史导入）、ICMIZER（锦标赛 ICM 计算）\n• **高级**：PioSOLVER 或 Simple Postflop（用于自定义树构建的完整求解器）、Solver sharing communities（预解场景库）',
+            content: '**各阶段推荐工具：**\n\n• **初学者**：GTO Wizard 免费层级（训练游戏、范围探索）、Holdem Resources Calculator（免费 Nash push/fold）\n• **中级**：GTO Wizard 完整订阅（求解器 + 手牌历史导入）、ICMIZER（锦标赛 ICM 计算）\n• **高级**：PioSOLVER 或 Simple Postflop（用于自定义树构建的完整求解器）、求解器分享社区（预解场景库）',
           },
           {
             type: 'callout',
@@ -2415,7 +2415,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'example',
-            content: '**将扑克映射到这个框架**\n\n在一个简化的 2 街 heads-up NLHE 游戏中：\n• N = {IP, OOP} — 两名玩家\n• 底牌私下发放，产生根本的信息不对称\n• 翻牌上 IP 的信息集：所有（flop，IP hole cards，对手翻前行动）组合 — IP 知道自己的牌和公共牌，但不知道 OOP 的底牌\n• 每条街：check、bet、call、fold、raise 是合法行动\n• 终止节点 Z：showdown，或一名玩家 fold\n• u_IP(z) = IP 在终止节点 z 赢得的筹码；u_OOP(z) = −u_IP(z)（零和）\n\nIP 的策略是一个函数，从每个 IP 信息集（board × IP hand × action history）映射到 {check, bet/size_1, bet/size_2, fold, raise} 上的概率分布。',
+            content: '**将扑克映射到这个框架**\n\n在一个简化的 2 街 heads-up NLHE 游戏中：\n• N = {IP, OOP} — 两名玩家\n• 底牌私下发放，产生根本的信息不对称\n• 翻牌上 IP 的信息集：所有（翻牌，IP 底牌，对手翻前行动）组合 — IP 知道自己的牌和公共牌，但不知道 OOP 的底牌\n• 每条街：check、bet、call、fold、raise 是合法行动\n• 终止节点 Z：摊牌，或一名玩家弃牌\n• u_IP(z) = IP 在终止节点 z 赢得的筹码；u_OOP(z) = −u_IP(z)（零和）\n\nIP 的策略是一个函数，从每个 IP 信息集（board × IP hand × action history）映射到 {check, bet/size_1, bet/size_2, fold, raise} 上的概率分布。',
           },
           {
             type: 'callout',
@@ -2448,17 +2448,17 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'definition',
-            content: '**纳什均衡（Nash Equilibrium，2-player）**\n策略组合 (s_1*, s_2*) 是纳什（Nash）均衡，如果：\n  u_1(s_1*, s_2*) ≥ u_1(s_1, s_2*)  for all strategies s_1\n  u_2(s_1*, s_2*) ≥ u_2(s_1*, s_2)  for all strategies s_2\n\n等价地：对每个 i，s_i* 都是对 s_{-i}* 的最佳回应。',
+            content: '**纳什均衡（Nash Equilibrium，2-player）**\n策略组合 (s_1*, s_2*) 是纳什（Nash）均衡，如果：\n  u_1(s_1*, s_2*) ≥ u_1(s_1, s_2*)  对所有策略 s_1 成立\n  u_2(s_1*, s_2*) ≥ u_2(s_1*, s_2)  对所有策略 s_2 成立\n\n等价地：对每个 i，s_i* 都是对 s_{-i}* 的最佳回应。',
           },
           {
             type: 'callout',
             calloutType: 'theorem',
-            content: '**无差异原则（Indifference Principle）**\nLet (s_1*, s_2*) be a Nash equilibrium. If player i mixes between actions a and b at information set I (i.e., s_i*(a|I) > 0 and s_i*(b|I) > 0), then:\n  EV_i(a | s_{-i}*) = EV_i(b | s_{-i}*)',
+            content: '**无差异原则（Indifference Principle）**\n设 (s_1*, s_2*) 为一个纳什（Nash）均衡。如果玩家 i 在信息集 I 上以混合策略选择行动 a 与 b（即 s_i*(a|I) > 0 且 s_i*(b|I) > 0），则：\n  EV_i(a | s_{-i}*) = EV_i(b | s_{-i}*)',
           },
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '反证法。假设 EV_i(a | s_{-i}*) > EV_i(b | s_{-i}*)。\n\nLet ε = s_i*(b|I) > 0. 定义策略 s_i\'，它除 I 外与 s_i* 相同：s_i\'(a|I) = s_i*(a|I) + ε, s_i\'(b|I) = 0.\n\nThen:\n  u_i(s_i\', s_{-i}*) = u_i(s_i*, s_{-i}*) + ε · [EV_i(a | s_{-i}*) − EV_i(b | s_{-i}*)]\n                     > u_i(s_i*, s_{-i}*)\n\n这与 s_i* 是 s_{-i}* 的最佳回应相矛盾。同样论证可得 EV_i(b) ≥ EV_i(a)。因此 EV_i(a) = EV_i(b)。',
+            content: '反证法。假设 EV_i(a | s_{-i}*) > EV_i(b | s_{-i}*)。\n\n设 ε = s_i*(b|I) > 0。定义策略 s_i\'，它除 I 外与 s_i* 相同：s_i\'(a|I) = s_i*(a|I) + ε, s_i\'(b|I) = 0。\n\n于是：\n  u_i(s_i\', s_{-i}*) = u_i(s_i*, s_{-i}*) + ε · [EV_i(a | s_{-i}*) − EV_i(b | s_{-i}*)]\n                     > u_i(s_i*, s_{-i}*)\n\n这与 s_i* 是 s_{-i}* 的最佳回应相矛盾。同样论证可得 EV_i(b) ≥ EV_i(a)。因此 EV_i(a) = EV_i(b)。',
           },
           {
             type: 'callout',
@@ -2507,12 +2507,12 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '在任意终止节点，要么：\n(a) A player folds：弃牌者正好损失其投入底池的金额；另一名玩家正好赢得该金额。Sum = 0。\n(b) Showdown：赢家获得整个底池；输家什么也拿不到。赢家的收益 = pot，输家的收益 = −(their contribution to pot)。对所有投入求和 = 0。\n\n两种情况下，一名玩家的收益都等于另一名玩家的损失。因此每个终止节点上 u_IP + u_OOP = 0。',
+            content: '在任意终止节点，要么：\n(a) 一名玩家弃牌：弃牌者正好损失其投入底池的金额；另一名玩家正好赢得该金额。总和 = 0。\n(b) 摊牌：赢家获得整个底池；输家什么也拿不到。赢家的收益 = 底池，输家的收益 = −（其对底池的投入）。对所有投入求和 = 0。\n\n两种情况下，一名玩家的收益都等于另一名玩家的损失。因此每个终止节点上 u_IP + u_OOP = 0。',
           },
           {
             type: 'callout',
             calloutType: 'theorem',
-            content: '**Von Neumann 的极小化极大定理（Minimax Theorem，1928）**\nFor every finite two-player zero-sum game:\n\n  max_{x ∈ Δ(S_1)} min_{y ∈ Δ(S_2)} u(x, y)  =  min_{y ∈ Δ(S_2)} max_{x ∈ Δ(S_1)} u(x, y)  =  V\n\n这个共同值 V 称为博弈价值。双方都有混合策略 x*, y* 同时实现该值。此外，(x*, y*) 是纳什（Nash）均衡。',
+            content: '**Von Neumann 的极小化极大定理（Minimax Theorem，1928）**\n对于每个有限二人零和博弈：\n\n  max_{x ∈ Δ(S_1)} min_{y ∈ Δ(S_2)} u(x, y)  =  min_{y ∈ Δ(S_2)} max_{x ∈ Δ(S_1)} u(x, y)  =  V\n\n这个共同值 V 称为博弈价值。双方都有混合策略 x*, y* 同时实现该值。此外，(x*, y*) 是纳什（Nash）均衡。',
           },
           {
             type: 'callout',
@@ -2550,27 +2550,27 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'definition',
-            content: '**河牌诈唬博弈**\n设定：\n• Pot entering river = P > 0\n• IP 先行动。IP 有两类手牌：VALUE（摊牌获胜）和 BLUFF（摊牌失败）。\n• OOP 只有 BLUFF-CATCHERS（击败诈唬，输给价值牌）\n• IP 的策略：价值牌总是 bet B；以概率 p_b ∈ [0,1] 诈唬\n• OOP 的策略：面对下注以概率 c ∈ [0,1] 跟注\n• 如果 IP checks，则摊牌：value wins P，bluff wins 0。\n• Bet size B 固定且双方已知。',
+            content: '**河牌诈唬博弈**\n设定：\n• 进入河牌时底池 = P > 0\n• IP 先行动。IP 有两类手牌：VALUE（摊牌获胜）和 BLUFF（摊牌失败）。\n• OOP 只有 BLUFF-CATCHERS（击败诈唬，输给价值牌）\n• IP 的策略：价值牌总是 bet B；以概率 p_b ∈ [0,1] 诈唬\n• OOP 的策略：面对下注以概率 c ∈ [0,1] 跟注\n• 如果 IP checks，则摊牌：VALUE 赢得 P，BLUFF 赢得 0。\n• 下注尺度 B 固定且双方已知。',
           },
           {
             type: 'callout',
             calloutType: 'theorem',
-            content: '**定理：河牌诈唬博弈唯一的纳什（Nash）均衡是：**\n  c* = P/(P+B)   [OOP\'s equilibrium call frequency = MDF]\n  α* = B/(P+2B)  [equilibrium fraction of bets that are bluffs]\n\n等价地，均衡诈唬-价值比例为 B/(P+B)。',
+            content: '**定理：河牌诈唬博弈唯一的纳什（Nash）均衡是：**\n  c* = P/(P+B)   [OOP 的均衡跟注频率 = MDF]\n  α* = B/(P+2B)  [下注中诈唬所占的均衡比例]\n\n等价地，均衡诈唬-价值比例为 B/(P+B)。',
           },
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '**Part 1: Derive c* (OOP\'s equilibrium calling frequency)**\n\n为了让 IP 愿意以正概率诈唬，IP 必须在诈唬与不诈唬之间无差异（根据无差异原则）。\n\nEV(IP bluffs, given OOP calls with probability c):\n  = P(OOP folds) · P + P(OOP calls) · (−B)\n  = (1−c)P − cB\n\nEV(IP does not bluff) = 0   [bluff checks back, always loses]\n\nSetting EV(bluff) = EV(no bluff):\n  (1−c)P − cB = 0\n  P − cP − cB = 0\n  P = c(P + B)\n  c* = P/(P+B)\n\n注意：MDF = c* = P/(P+B)。弃牌频率为 1−c* = B/(P+B) = α (alpha)。',
+            content: '**第 1 部分：推导 c*（OOP 的均衡跟注频率）**\n\n为了让 IP 愿意以正概率诈唬，IP 必须在诈唬与不诈唬之间无差异（根据无差异原则）。\n\nEV（IP 诈唬，且 OOP 以概率 c 跟注）：\n  = P（OOP 弃牌） · P + P（OOP 跟注） · (−B)\n  = (1−c)P − cB\n\nEV（IP 不诈唬） = 0   [诈唬牌 check back，摊牌必输]\n\n令 EV(bluff) = EV(no bluff)：\n  (1−c)P − cB = 0\n  P − cP − cB = 0\n  P = c(P + B)\n  c* = P/(P+B)\n\n注意：MDF = c* = P/(P+B)。弃牌频率为 1−c* = B/(P+B) = α (alpha)。',
           },
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '**Part 2: Derive α* (IP\'s equilibrium bluff density)**\n\nLet α = IP 下注中诈唬所占比例（即 α = 诈唬组合 / 总下注组合）。\n\n为了让 OOP 愿意以正概率跟注，OOP 必须在跟注与弃牌之间无差异（无差异原则）。\n\nEV(OOP calls a bet, given fraction α are bluffs):\n  = P(IP bluff | bet) · (P+B) + P(IP value | bet) · (−B)\n  = α(P+B) + (1−α)(−B)\n  = α(P+B) − (1−α)B\n  = αP + αB − B + αB\n  = α(P + 2B) − B\n\nEV(OOP folds) = 0\n\nSetting EV(call) = EV(fold):\n  α(P+2B) − B = 0\n  α* = B/(P+2B)\n\n诈唬/价值下注比例（Bluff-to-value ratio）: α*/(1−α*) = [B/(P+2B)] / [(P+B)/(P+2B)] = B/(P+B).',
+            content: '**第 2 部分：推导 α*（IP 的均衡诈唬密度）**\n\n设 α = IP 下注中诈唬所占比例（即 α = 诈唬组合 / 总下注组合）。\n\n为了让 OOP 愿意以正概率跟注，OOP 必须在跟注与弃牌之间无差异（无差异原则）。\n\nEV（OOP 面对下注跟注，且诈唬占比为 α）：\n  = P(IP 诈唬 | bet) · (P+B) + P(IP 价值下注 | bet) · (−B)\n  = α(P+B) + (1−α)(−B)\n  = α(P+B) − (1−α)B\n  = αP + αB − B + αB\n  = α(P + 2B) − B\n\nEV（OOP 弃牌） = 0\n\n令 EV(call) = EV(fold)：\n  α(P+2B) − B = 0\n  α* = B/(P+2B)\n\n诈唬/价值下注比例（Bluff-to-value ratio）: α*/(1−α*) = [B/(P+2B)] / [(P+B)/(P+2B)] = B/(P+B).',
           },
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '**Part 3: Verify this is a Nash equilibrium**\n\n我们必须证明双方都无法从 (c*, α*) 中有利可图地偏离。\n\nIf IP deviates to bluffing more (p_b > p_b*):\n  α > α*  →  EV(OOP calls) = α(P+2B)−B > 0  →  OOP should call 100%\n  At c=1: EV(IP bluffs) = (1−1)P − 1·B = −B < 0\n  IP 每次诈唬都亏损 → 偏离不盈利。\n\nIf IP deviates to bluffing less (p_b < p_b*):\n  α < α*  →  EV(OOP calls) < 0  →  OOP should fold 100%\n  At c=0: EV(IP bluffs) = P > 0, but IP can always bluff more → not an equilibrium deviation\n  （IP 会想诈唬更多，回到均衡方向）。\n\n由对称性，OOP 偏离 c* 也不盈利（代入 IP 的 EV 可验证）。\n\n因此 (c*, α*) 是该博弈唯一的纳什（Nash）均衡。',
+            content: '**第 3 部分：验证这是纳什（Nash）均衡**\n\n我们必须证明双方都无法从 (c*, α*) 中有利可图地偏离。\n\n如果 IP 偏离为更频繁诈唬（p_b > p_b*）：\n  α > α*  →  EV（OOP 跟注） = α(P+2B)−B > 0  →  OOP 应该 100% 跟注\n  当 c=1：EV（IP 诈唬） = (1−1)P − 1·B = −B < 0\n  IP 每次诈唬都亏损 → 偏离不盈利。\n\n如果 IP 偏离为更少诈唬（p_b < p_b*）：\n  α < α*  →  EV（OOP 跟注） < 0  →  OOP 应该 100% 弃牌\n  当 c=0：EV（IP 诈唬） = P > 0，但 IP 总能选择增加诈唬 → 这不是一个均衡偏离\n  （IP 会想诈唬更多，回到均衡方向）。\n\n由对称性，OOP 偏离 c* 也不盈利（代入 IP 的 EV 可验证）。\n\n因此 (c*, α*) 是该博弈唯一的纳什（Nash）均衡。',
           },
           {
             type: 'table',
@@ -2613,7 +2613,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'theorem',
-            content: '**纳什存在性定理（Nash\'s Existence Theorem，1950）**\nEvery finite n-player game has at least one Nash equilibrium in mixed strategies.',
+            content: '**纳什存在性定理（Nash\'s Existence Theorem，1950）**\n每个有限 n 人博弈都至少存在一个混合策略纳什（Nash）均衡。',
           },
           {
             type: 'callout',
@@ -2656,13 +2656,13 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'definition',
-            content: '**透视博弈（The Clairvoyance Game，形式化设定）**\n• Pot = P entering the river\n• IP is clairvoyant: IP sees both hole cards\n• IP holds either NUT (probability q) or BLUFF (probability 1−q)\n• OOP holds only BLUFF-CATCHER (beats bluff, loses to nut)\n• IP acts first: BET(B) or CHECK\n• OOP responds to a bet: CALL or FOLD\n• If CHECK: showdown at no cost. NUT wins P; BLUFF wins 0\n• Utilities: IP_utility = chips won relative to checking (so checking gives reference point 0 for bluffs, P for nuts)',
+            content: '**透视博弈（The Clairvoyance Game，形式化设定）**\n• 进入河牌时底池 = P\n• IP 具有透视信息：IP 能看到双方底牌\n• IP 持有 NUT（概率 q）或 BLUFF（概率 1−q）\n• OOP 只持有 BLUFF-CATCHER（击败诈唬，输给坚果牌）\n• IP 先行动：BET(B) 或 CHECK\n• OOP 面对下注回应：CALL 或 FOLD\n• 如果 CHECK：免费摊牌。NUT 赢得 P；BLUFF 赢得 0\n• 效用：IP_utility = 相对于过牌赢得的筹码（因此过牌给诈唬牌的参照点为 0，给坚果牌的参照点为 P）',
           },
           {
             type: 'step-list',
             content: '求解透视博弈（5 步）：',
             steps: [
-              '**观察价值牌的占优策略**：IP 总是用 nuts 下注，因为下注弱支配过牌（对所有 c ≥ 0，EV(bet B) = P+B if called, P if folded > EV(check) = P at showdown）。所以 p_v = 1（总是用 nuts 下注）。',
+              '**观察价值牌的占优策略**：IP 总是用 nuts 下注，因为下注弱支配过牌（对所有 c ≥ 0，EV(bet B) = 被跟注时 P+B，遭弃牌时 P > EV(check) = 摊牌时 P）。所以 p_v = 1（总是用 nuts 下注）。',
               '**找出 OOP 的均衡跟注频率 c***：IP 必须在诈唬和 check back 之间无差异。设 EV(bluff bet) = EV(bluff check) = 0。解得 c* = P/(P+B) = MDF。',
               '**找出 IP 的均衡诈唬频率 p_b***：OOP 必须在跟注和弃牌之间无差异。令 α* = IP 下注中诈唬所占比例。设 EV(OOP call) = EV(OOP fold) = 0。解得 α* = B/(P+2B)，且 bluff/value ratio = B/(P+B)。',
               '**计算博弈价值**：在纳什（Nash）均衡打法下，IP 从价值牌获得的 EV = q · [c* · (P+B) + (1−c*) · P] = q · [P/(P+B) · (P+B) + B/(P+B) · P] = q · [P + PB/(P+B)] = q · P(P+2B)/(P+B)。IP 诈唬的 EV = 0（按构造 — IP 无差异）。总博弈价值 V = q · P(P+2B)/(P+B)。',
@@ -2696,7 +2696,7 @@ export const ZH_MODULES: Module[] = [
           { term: '遗憾匹配（Regret matching）', definition: '按正累积遗憾成比例选择行动的算法 — 遗憾越高的行动被采取得越频繁' },
           { term: '反事实遗憾（CFR）', definition: '在每个信息集独立计算、并使用反事实到达概率的遗憾 — 使扩展式博弈中的高效遗憾最小化成为可能' },
           { term: '平均策略（Average strategy）', definition: 'CFR 迭代过程中所有已使用策略的时间平均 — 收敛到纳什（Nash）均衡的是这个平均策略，而不是当前策略' },
-          { term: 'CFR 收敛（CFR convergence）', definition: '在二人零和博弈中，CFR 的平均遗憾由 O(√(|A|/T)) 界定，其中 T = iterations，|A| = number of actions' },
+          { term: 'CFR 收敛（CFR convergence）', definition: '在二人零和博弈中，CFR 的平均遗憾由 O(√(|A|/T)) 界定，其中 T = 迭代次数，|A| = 行动数量' },
         ],
         sections: [
           {
@@ -2716,7 +2716,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'theorem',
-            content: '**CFR 收敛定理（CFR Convergence Theorem，Zinkevich et al., 2007）**\nIn a two-player zero-sum game, if both players use counterfactual regret minimization, the average strategy profile (s_1^avg, s_2^avg) satisfies:\n\n  max_{s_i} u_i(s_i, s_{-i}^avg) − u_i(s_i^avg, s_{-i}^avg) ≤ 2 · Δ_u · √(|A_i| / T)\n\nwhere Δ_u = range of utilities, |A_i| = number of actions, T = number of iterations.\n\n当 T → ∞，average regret → 0，并且 (s_1^avg, s_2^avg) → Nash equilibrium。',
+            content: '**CFR 收敛定理（CFR Convergence Theorem，Zinkevich et al., 2007）**\n在二人零和博弈中，如果双方都使用反事实遗憾最小化，则平均策略组合 (s_1^avg, s_2^avg) 满足：\n\n  max_{s_i} u_i(s_i, s_{-i}^avg) − u_i(s_i^avg, s_{-i}^avg) ≤ 2 · Δ_u · √(|A_i| / T)\n\n其中 Δ_u = 效用范围，|A_i| = 行动数量，T = 迭代次数。\n\n当 T → ∞，平均遗憾 → 0，并且 (s_1^avg, s_2^avg) → 纳什（Nash）均衡。',
           },
           {
             type: 'callout',
@@ -2726,7 +2726,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'example',
-            content: '**河牌诈唬博弈中的 CFR（3 次迭代）**\n\n初始策略：IP bluffs 50%，OOP calls 50%。\n\nIteration 1: IP bluffs 50%, OOP calls 50%.\n  EV(IP bluff) = 0.5·P − 0.5·B. Say P=10, B=5: EV = 2.5. EV(no bluff) = 0. Regret(bluff) = +2.5.\n  EV(OOP call) = 0.5·(P+B) − 0.5·B = 5. EV(fold) = 0. Regret(call) = +5.\n\nIteration 2：双方都提高遗憾领先行动的频率。\n  IP bluffs more（累积遗憾偏向诈唬）。\n  OOP calls more（累积遗憾偏向跟注）。\n\n经过 T 次迭代：IP bluffs ~B/(P+B) = 33% of bets。OOP calls ~P/(P+B) = 67%。\n平均策略收敛到纳什（Nash）均衡 c* = 2/3, α* = 1/4。',
+            content: '**河牌诈唬博弈中的 CFR（3 次迭代）**\n\n初始策略：IP 诈唬 50%，OOP 跟注 50%。\n\n第 1 次迭代：IP 诈唬 50%，OOP 跟注 50%。\n  EV（IP 诈唬） = 0.5·P − 0.5·B。设 P=10, B=5：EV = 2.5。EV（不诈唬） = 0。Regret(bluff) = +2.5。\n  EV（OOP 跟注） = 0.5·(P+B) − 0.5·B = 5。EV(fold) = 0。Regret(call) = +5。\n\n第 2 次迭代：双方都提高遗憾领先行动的频率。\n  IP 更频繁诈唬（累积遗憾偏向诈唬）。\n  OOP 更频繁跟注（累积遗憾偏向跟注）。\n\n经过 T 次迭代：IP 诈唬约为 B/(P+B) = 下注的 33%。OOP 跟注约为 P/(P+B) = 67%。\n平均策略收敛到纳什（Nash）均衡 c* = 2/3, α* = 1/4。',
           },
           {
             type: 'callout',
