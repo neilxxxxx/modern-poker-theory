@@ -2517,7 +2517,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '证明草图（通过 Brouwer\'s fixed-point theorem）：\n\n1. 定义最佳回应对应：BR_i(s_{-i}) = argmax_{s_i} u_i(s_i, s_{-i}).\n\n2. 策略空间 Δ(S_1) × Δ(S_2) 是 ℝ^n 的紧凸子集。\n\n3. 最佳回应对应是上半连续且取凸值（因为 u 对混合策略是线性的）。\n\n4. 根据 Kakutani fixed-point theorem（Brouwer\'s 的推广），联合最佳回应对应有一个不动点：一个策略组合 (x*, y*)，其中 x* ∈ BR_1(y*) 且 y* ∈ BR_2(x*)。这就是纳什（Nash）均衡。\n\n5. 在零和博弈中，每个纳什（Nash）均衡都实现相同值 V（因为 u_1 + u_2 = 0），所以 minimax = maximin = V。',
+            content: '证明草图（通过布劳威尔不动点定理（Brouwer\'s fixed-point theorem））：\n\n1. 定义最佳回应对应：BR_i(s_{-i}) = argmax_{s_i} u_i(s_i, s_{-i}).\n\n2. 策略空间 Δ(S_1) × Δ(S_2) 是 ℝ^n 的紧凸子集。\n\n3. 最佳回应对应是上半连续且取凸值（因为 u 对混合策略是线性的）。\n\n4. 根据角谷不动点定理（Kakutani fixed-point theorem，布劳威尔不动点定理的推广），联合最佳回应对应有一个不动点：一个策略组合 (x*, y*)，其中 x* ∈ BR_1(y*) 且 y* ∈ BR_2(x*)。这就是纳什（Nash）均衡。\n\n5. 在零和博弈中，每个纳什（Nash）均衡都实现相同值 V（因为 u_1 + u_2 = 0），所以 minimax = maximin = V。',
           },
           {
             type: 'callout',
@@ -2618,7 +2618,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '证明（通过 Kakutani fixed-point theorem）：\n\n1. Strategy space：所有混合策略组合的集合 Δ = Δ(S_1) × ... × Δ(S_n) 是 ℝ^k 的紧凸子集（因为每个 Δ(S_i) 都是单纯形）。\n\n2. Best-response correspondence：定义 φ: Δ → 2^Δ 为\n     φ(s) = BR_1(s_{-1}) × ... × BR_n(s_{-n})\n   它把每个策略组合映射到最佳回应组合集合。\n\n3. φ 的性质：\n   (a) 对所有 s，φ(s) 非空（由紧性保证最佳回应总是存在）\n   (b) φ(s) 是凸的（因为 u_i 对 s_i 线性，最佳回应的任何凸组合仍是最佳回应）\n   (c) φ 有闭图（来自 u_i 的连续性）\n\n4. Kakutani 定理（Kakutani）：从紧凸集合到自身、满足 (a)-(c) 的对应有一个不动点 s* ∈ φ(s*)。\n\n5. 不动点 s* 满足：对每个 i，s_i* ∈ BR_i(s_{-i}*) — 这正是纳什（Nash）均衡的定义。',
+            content: '证明（通过角谷不动点定理（Kakutani fixed-point theorem））：\n\n1. 策略空间（Strategy space）：所有混合策略组合的集合 Δ = Δ(S_1) × ... × Δ(S_n) 是 ℝ^k 的紧凸子集（因为每个 Δ(S_i) 都是单纯形）。\n\n2. 最佳回应对应（Best-response correspondence）：定义 φ: Δ → 2^Δ 为\n     φ(s) = BR_1(s_{-1}) × ... × BR_n(s_{-n})\n   它把每个策略组合映射到最佳回应组合集合。\n\n3. φ 的性质：\n   (a) 对所有 s，φ(s) 非空（由紧性保证最佳回应总是存在）\n   (b) φ(s) 是凸的（因为 u_i 对 s_i 线性，最佳回应的任何凸组合仍是最佳回应）\n   (c) φ 有闭图（来自 u_i 的连续性）\n\n4. 角谷不动点定理（Kakutani fixed-point theorem）：从紧凸集合到自身、满足 (a)-(c) 的对应有一个不动点 s* ∈ φ(s*)。\n\n5. 不动点 s* 满足：对每个 i，s_i* ∈ BR_i(s_{-i}*) — 这正是纳什（Nash）均衡的定义。',
           },
           {
             type: 'callout',
@@ -2721,7 +2721,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'proof',
-            content: '证明草图（遗憾匹配具有趋零平均遗憾）：\n\n关键洞见：在每个信息集上，我们运行一个独立的"online learning"算法。遗憾匹配是无遗憾算法 — 已知 regret matching 实现由 O(1/√T) 界定的平均遗憾。\n\n在扩展式博弈中，我们使用反事实概率：如果玩家 i 试图到达信息集 I（忽略 i 自己的行动），到达 I 的概率。这将信息集解耦，并允许局部遗憾最小化。\n\n无遗憾学习的 Folk Theorem：如果二人零和博弈中的所有玩家都使用无遗憾算法，则联合平均打法组合收敛到纳什（Nash）均衡。由于遗憾匹配是无遗憾的，CFR 收敛。',
+            content: '证明草图（遗憾匹配具有趋零平均遗憾）：\n\n关键洞见：在每个信息集上，我们运行一个独立的在线学习（online learning）算法。遗憾匹配是无遗憾算法 — 已知遗憾匹配（regret matching）实现由 O(1/√T) 界定的平均遗憾。\n\n在扩展式博弈中，我们使用反事实概率：如果玩家 i 试图到达信息集 I（忽略 i 自己的行动），到达 I 的概率。这将信息集解耦，并允许局部遗憾最小化。\n\n无遗憾学习的民间定理（Folk Theorem）：如果二人零和博弈中的所有玩家都使用无遗憾算法，则联合平均打法组合收敛到纳什（Nash）均衡。由于遗憾匹配是无遗憾的，CFR 收敛。',
           },
           {
             type: 'callout',
@@ -2731,7 +2731,7 @@ export const ZH_MODULES: Module[] = [
           {
             type: 'callout',
             calloutType: 'concept',
-            content: '**为什么求解器不使用当前策略 — 它们追踪平均策略**\n\n一个关键细节：第 T 次迭代的当前策略不一定接近纳什（Nash）均衡。它会振荡。跨所有迭代的**平均策略**才会收敛。\n\n这就是为什么求解器输出代表数百万次迭代后的平均策略，而不是最终一次迭代的策略。\n\n现代变体 — CFR+ (2014)、Deep CFR (2019)、Monte Carlo CFR — 提高收敛速度：\n• CFR+：将负遗憾归零，而不是仅仅忽略它们 → 2× faster convergence\n• Monte Carlo CFR：采样子树，而不是遍历完整树 → 可扩展到更大博弈\n• Deep CFR：神经网络近似反事实价值 → 处理大到无法表格化 CFR 的博弈',
+            content: '**为什么求解器不使用当前策略 — 它们追踪平均策略**\n\n一个关键细节：第 T 次迭代的当前策略不一定接近纳什（Nash）均衡。它会振荡。跨所有迭代的**平均策略**才会收敛。\n\n这就是为什么求解器输出代表数百万次迭代后的平均策略，而不是最终一次迭代的策略。\n\n现代变体 — CFR+ (2014)、Deep CFR (2019)、Monte Carlo CFR — 提高收敛速度：\n• CFR+：将负遗憾归零，而不是仅仅忽略它们 → 2× 更快收敛（faster convergence）\n• Monte Carlo CFR：采样子树，而不是遍历完整树 → 可扩展到更大博弈\n• Deep CFR：神经网络近似反事实价值 → 处理大到无法表格化 CFR 的博弈',
           },
           {
             type: 'table',
