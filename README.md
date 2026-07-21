@@ -51,6 +51,12 @@ The course follows Acevedo's framework across 9 progressive modules:
 - **Gamification**: XP, 7 levels (Fish → Poker Theorist), 14 badges, daily streak tracking
 - **Progress persistence** via localStorage — picks up where you left off
 
+## Language Support / 语言支持
+
+The app supports English and Simplified Chinese. On first visit, it follows the browser language: Chinese browsers see Chinese by default, and other browsers see English. Users can switch languages from the navbar, and the preference is saved locally.
+
+本应用支持英文和简体中文。首次访问时会跟随浏览器语言：中文浏览器默认显示中文，其他语言默认显示英文。用户可以在导航栏切换语言，选择会保存在本地。
+
 ## Curriculum Depth
 
 The course is structured around Acevedo's three-part framework:
