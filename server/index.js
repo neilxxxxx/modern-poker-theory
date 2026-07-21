@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { authRouter, meRoute, requireAuth } from './auth.js';
 import { loadConfig } from './config.js';
+import { progressRouter } from './progressRoutes.js';
 import { openDatabase } from './db.js';
 
 export function createApp({ db, config }) {
@@ -12,6 +13,7 @@ export function createApp({ db, config }) {
   const auth = requireAuth({ db, config });
   app.use('/api/auth', authRouter({ db, config }));
   app.get('/api/me', auth, meRoute);
+  app.use('/api/me/progress', auth, progressRouter({ db, config }));
 
   const distPath = resolve('dist');
   if (existsSync(distPath)) {
