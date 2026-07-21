@@ -1,0 +1,21 @@
+docs/superpowers/specs/2026-07-21-self-hosted-web-mvp-design.md
+  s_a42fb8acae75d5::t_2b9232ba057a89 1-343
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "a371b18b49d40260d94e98249fe0a5c9f55fd4ab",
+  "prompts": {},
+  "logical_commit_id": "a371b18b49d40260d94e98249fe0a5c9f55fd4ab",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 343
+    }
+  }
+}
