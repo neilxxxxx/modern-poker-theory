@@ -26,11 +26,20 @@ export function saveProgress(db, userId, snapshot) {
         updated_at = excluded.updated_at
     `).run(userId, JSON.stringify(snapshot.completedLessons), snapshot.xp, snapshot.streakDays ?? 0, snapshot.lastActiveDate ?? null, now);
 
+    const retainedAttemptIds = [];
     for (const attempt of snapshot.quizAttempts ?? []) {
+      retainedAttemptIds.push(attempt.id);
       db.prepare(`
         INSERT OR REPLACE INTO quiz_attempts (id, user_id, module_id, score, passed, xp_earned, answers_json, started_at, completed_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(attempt.id, userId, attempt.moduleId, attempt.score, attempt.passed ? 1 : 0, attempt.xpEarned ?? 0, JSON.stringify(attempt.answers ?? []), attempt.startedAt, attempt.completedAt ?? null);
+    }
+
+    if (retainedAttemptIds.length === 0) {
+      db.prepare('DELETE FROM quiz_attempts WHERE user_id = ?').run(userId);
+    } else {
+      const placeholders = retainedAttemptIds.map(() => '?').join(', ');
+      db.prepare(`DELETE FROM quiz_attempts WHERE user_id = ? AND id NOT IN (${placeholders})`).run(userId, ...retainedAttemptIds);
     }
 
     db.prepare('DELETE FROM unlocked_badges WHERE user_id = ?').run(userId);
