@@ -1,0 +1,33 @@
+server/auth.js
+  s_a42fb8acae75d5::t_a611d66d69353c 1-105
+server/repositories/users.js
+  s_a42fb8acae75d5::t_8e03088456dfdc 1-18
+server/repositories/sessions.js
+  s_a42fb8acae75d5::t_cb586f7663371e 1-19
+server/index.js
+  s_a42fb8acae75d5::t_fb770488ab3cda 1-18,20-35
+  s_a42fb8acae75d5::t_97ad9f0adbe706 19
+server/cookies.js
+  s_a42fb8acae75d5::t_dbd266c8df84a7 1-31
+server/tests/auth-api.test.js
+  s_a42fb8acae75d5::t_edfaea7e7f6e28 1-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "b47907fb511e2b6818ffa7516c054d73cfa6e36e",
+  "prompts": {},
+  "logical_commit_id": "b47907fb511e2b6818ffa7516c054d73cfa6e36e",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 666,
+      "total_deletions": 21
+    }
+  }
+}
