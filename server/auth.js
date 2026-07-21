@@ -40,11 +40,17 @@ export function authRouter({ db, config }) {
     if (findUserByNickname(db, nickname)) return res.status(400).json({ error: 'Nickname is unavailable' });
 
     const passwordHash = await hashPassword(password, config.sessionSecret);
-    const user = db.transaction(() => {
-      const created = createUser(db, { nickname, passwordHash, now });
-      markInviteUsed(db, codeHash, created.id, now);
-      return created;
-    })();
+    let user;
+    try {
+      user = db.transaction(() => {
+        const created = createUser(db, { nickname, passwordHash, now });
+        if (!markInviteUsed(db, codeHash, created.id, now)) throw new Error('Invite claim failed');
+        return created;
+      })();
+    } catch (error) {
+      if (error.message !== 'Invite claim failed') throw error;
+      return res.status(400).json({ error: 'Invalid or expired invite code' });
+    }
 
     setSessionCookie(req, res, { db, config, userId: user.id });
     return res.status(201).json({ user: publicUser(user) });

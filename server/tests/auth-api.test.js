@@ -54,6 +54,35 @@ test('register creates a session and prevents invite reuse', async () => {
   });
 });
 
+test('concurrent register requests can only claim an invite once', async () => {
+  await withServer(async ({ baseUrl, db }) => {
+    const registrations = await Promise.all([
+      fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ inviteCode: 'MPT-8KQ4-X7ZD', nickname: 'learner_one', password: 'password123' }),
+      }),
+      fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ inviteCode: 'MPT-8KQ4-X7ZD', nickname: 'learner_two', password: 'password123' }),
+      }),
+    ]);
+
+    const statuses = registrations.map(response => response.status).sort();
+    assert.deepEqual(statuses, [201, 400]);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM users').get().count, 1);
+  });
+});
+
+test('malformed session cookie returns controlled unauthenticated JSON', async () => {
+  await withServer(async ({ baseUrl }) => {
+    const response = await fetch(`${baseUrl}/api/me`, { headers: { cookie: 'mpt_session=%' } });
+    assert.equal(response.status, 401);
+    assert.deepEqual(await response.json(), { error: 'Authentication required' });
+  });
+});
+
 test('login returns generic failure for wrong password and /api/me requires session', async () => {
   await withServer(async ({ baseUrl }) => {
     const unauthenticated = await fetch(`${baseUrl}/api/me`);

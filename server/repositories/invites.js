@@ -15,9 +15,10 @@ export function findUsableInvite(db, codeHash, now) {
 }
 
 export function markInviteUsed(db, codeHash, userId, usedAt) {
-  db.prepare(`
+  const result = db.prepare(`
     UPDATE invite_codes
     SET used_by_user_id = ?, used_at = ?
-    WHERE code_hash = ? AND used_at IS NULL
-  `).run(userId, usedAt, codeHash);
+    WHERE code_hash = ? AND used_at IS NULL AND expires_at > ?
+  `).run(userId, usedAt, codeHash, usedAt);
+  return result.changes === 1;
 }

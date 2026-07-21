@@ -5,9 +5,14 @@ export function parseCookies(header = '') {
     header.split(';')
       .map(part => part.trim())
       .filter(Boolean)
-      .map(part => {
+      .flatMap(part => {
         const index = part.indexOf('=');
-        return [decodeURIComponent(part.slice(0, index)), decodeURIComponent(part.slice(index + 1))];
+        if (index === -1) return [];
+        try {
+          return [[decodeURIComponent(part.slice(0, index)), decodeURIComponent(part.slice(index + 1))]];
+        } catch {
+          return [];
+        }
       }),
   );
 }
