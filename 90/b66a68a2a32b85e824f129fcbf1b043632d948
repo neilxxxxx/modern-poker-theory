@@ -1,0 +1,29 @@
+src/i18n/LocaleProvider.tsx
+  s_a42fb8acae75d5::t_d495ff3526df48 32-38
+  s_a42fb8acae75d5::t_9eb6f81d42f6e5 17-23
+src/data/badges.ts
+  s_a42fb8acae75d5::t_acf9d196a1ea92 14-18
+src/data/modules.ts
+  s_a42fb8acae75d5::t_020e6f31cdc483 16-20
+src/components/quiz/QuizEngine.tsx
+  s_a42fb8acae75d5::t_953d67ce4b1017 270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "90b66a68a2a32b85e824f129fcbf1b043632d948",
+  "prompts": {},
+  "logical_commit_id": "90b66a68a2a32b85e824f129fcbf1b043632d948",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 12460,
+      "total_deletions": 5834
+    }
+  }
+}
