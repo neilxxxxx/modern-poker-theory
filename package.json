@@ -7,10 +7,18 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server:start": "node server/index.js",
+    "app:dev": "node server/scripts/dev.js",
+    "app:start": "npm run build && node server/index.js",
+    "invite:create": "node server/cli/createInvites.js",
+    "db:backup": "node server/cli/backupDb.js",
+    "test:server": "node --test server/tests/*.test.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
+    "better-sqlite3": "^13.0.1",
+    "express": "^5.2.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.15.1",
