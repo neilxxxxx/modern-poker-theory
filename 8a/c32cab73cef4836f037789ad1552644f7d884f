@@ -1,0 +1,39 @@
+src/data/modules.zh.ts
+  s_a42fb8acae75d5::t_02970aa5153c0e 2616
+  s_a42fb8acae75d5::t_e8b5ae755abc9b 2719
+  s_a42fb8acae75d5::t_c2ff4bb6a26f1f 2558
+  s_a42fb8acae75d5::t_533e2ea09bf74b 2456
+  s_a42fb8acae75d5::t_f30a21ba222208 2563
+  s_a42fb8acae75d5::t_5b349e436e9169 2418
+  s_a42fb8acae75d5::t_2375d7eee1cf23 2659
+  s_a42fb8acae75d5::t_c0a6ee8feba953 2461
+  s_a42fb8acae75d5::t_5136c75aafa512 2510
+  s_a42fb8acae75d5::t_779fda98e739df 2553
+  s_a42fb8acae75d5::t_cb9a3746a5efb4 2353
+  s_a42fb8acae75d5::t_b47c538fbdf0d9 2729
+  s_a42fb8acae75d5::t_1fc9e7950ff4bc 2451
+  s_a42fb8acae75d5::t_16cc61461373ce 2515
+  s_a42fb8acae75d5::t_8c390426c93288 2568
+  s_a42fb8acae75d5::t_f30d82b6feccd4 2665
+  s_a42fb8acae75d5::t_f98088826f3989 2573
+  s_a42fb8acae75d5::t_2345abd129817d 2699
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "8ac32cab73cef4836f037789ad1552644f7d884f",
+  "prompts": {},
+  "logical_commit_id": "8ac32cab73cef4836f037789ad1552644f7d884f",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 11568,
+      "total_deletions": 5380
+    }
+  }
+}
