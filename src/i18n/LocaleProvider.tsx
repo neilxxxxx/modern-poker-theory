@@ -14,7 +14,13 @@ function getBrowserLanguage() {
 }
 
 function getSavedLocale() {
-  return typeof localStorage === 'undefined' ? null : localStorage.getItem(LOCALE_STORAGE_KEY);
+  if (typeof localStorage === 'undefined') return null;
+
+  try {
+    return localStorage.getItem(LOCALE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -23,7 +29,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LocaleContextValue>(() => ({
     locale,
     setLocale: nextLocale => {
-      localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+        }
+      } catch {
+        // Ignore storage failures; the in-memory locale still updates below.
+      }
       setLocaleState(nextLocale);
     },
   }), [locale]);

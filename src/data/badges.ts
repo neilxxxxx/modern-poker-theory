@@ -11,7 +11,11 @@ const BADGES_BY_LOCALE: Record<Locale, Badge[]> = {
 export const BADGES = EN_BADGES;
 
 export function getBadges(locale: Locale): Badge[] {
-  return BADGES_BY_LOCALE[locale] ?? EN_BADGES;
+  const localizedBadges = BADGES_BY_LOCALE[locale] ?? EN_BADGES;
+  if (localizedBadges === EN_BADGES) return EN_BADGES;
+
+  const localizedById = new Map(localizedBadges.map(badge => [badge.id, badge]));
+  return EN_BADGES.map(badge => localizedById.get(badge.id) ?? badge);
 }
 
 export const MODULE_BADGES: Record<string, string> = {

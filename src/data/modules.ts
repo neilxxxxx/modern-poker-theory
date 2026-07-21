@@ -13,7 +13,11 @@ const MODULE_ORDER = EN_MODULES.map(m => m.id);
 export const MODULES = EN_MODULES;
 
 export function getModules(locale: Locale): Module[] {
-  return MODULES_BY_LOCALE[locale] ?? EN_MODULES;
+  const localizedModules = MODULES_BY_LOCALE[locale] ?? EN_MODULES;
+  if (localizedModules === EN_MODULES) return EN_MODULES;
+
+  const localizedById = new Map(localizedModules.map(module => [module.id, module]));
+  return EN_MODULES.map(module => localizedById.get(module.id) ?? module);
 }
 
 export function getModule(locale: Locale, id: string): Module | undefined;

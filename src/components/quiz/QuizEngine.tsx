@@ -267,7 +267,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
             )}
             {!lastWasCorrect && question.type === 'board-classify' && (
               <div className="text-sm text-[#9db89f]">
-                {copy.quiz.thisBoardIs} <span className="text-[#4ade80] font-bold capitalize">{question.correctAnswer}</span>
+                {copy.quiz.thisBoardIs} <span className="text-[#4ade80] font-bold">{question.correctAnswer === 'static' ? copy.quiz.staticBoard : copy.quiz.dynamicBoard}</span>
                 <br /><span className="text-[#9db89f]/70">{question.whyHint}</span>
               </div>
             )}
