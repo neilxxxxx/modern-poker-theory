@@ -15,5 +15,12 @@ export function getQuizzes(locale: Locale): Record<string, QuizQuestion[]> {
 }
 
 export function getQuiz(locale: Locale, moduleId: string): QuizQuestion[] {
-  return getQuizzes(locale)[moduleId] ?? EN_QUIZZES[moduleId] ?? [];
+  const englishQuiz = EN_QUIZZES[moduleId];
+  const localizedQuiz = getQuizzes(locale)[moduleId];
+
+  if (!englishQuiz) return localizedQuiz ?? [];
+  if (!localizedQuiz) return englishQuiz;
+
+  const localizedQuestionsById = new Map(localizedQuiz.map(question => [question.id, question]));
+  return englishQuiz.map(question => localizedQuestionsById.get(question.id) ?? question);
 }

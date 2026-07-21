@@ -14,10 +14,8 @@ function getBrowserLanguage() {
 }
 
 function getSavedLocale() {
-  if (typeof localStorage === 'undefined') return null;
-
   try {
-    return localStorage.getItem(LOCALE_STORAGE_KEY);
+    return globalThis.localStorage?.getItem(LOCALE_STORAGE_KEY) ?? null;
   } catch {
     return null;
   }
@@ -30,9 +28,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     locale,
     setLocale: nextLocale => {
       try {
-        if (typeof localStorage !== 'undefined') {
-          localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
-        }
+        globalThis.localStorage?.setItem(LOCALE_STORAGE_KEY, nextLocale);
       } catch {
         // Ignore storage failures; the in-memory locale still updates below.
       }
