@@ -1,0 +1,22 @@
+README.md
+  s_a42fb8acae75d5::t_f85287f4a45e0f 54-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "263a0bbcb0094ee914e9c855f915fa30df8069d9",
+  "prompts": {},
+  "logical_commit_id": "263a0bbcb0094ee914e9c855f915fa30df8069d9",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 12098,
+      "total_deletions": 5825
+    }
+  }
+}
