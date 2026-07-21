@@ -1,0 +1,51 @@
+src/data/modules.zh.ts
+  s_a42fb8acae75d5::t_00aeb000e3a34e 87
+  s_a42fb8acae75d5::t_9c8366827d7229 689
+  s_a42fb8acae75d5::t_46a51c2d58d946 2025
+  s_a42fb8acae75d5::t_d536fb3847c23a 179-184
+  s_a42fb8acae75d5::t_2639a591df471b 674
+  s_a42fb8acae75d5::t_7b7543ac5b92fe 1682
+  s_a42fb8acae75d5::t_8e6b92285a557b 2286
+  s_a42fb8acae75d5::t_181b823370e860 2581-2586
+  s_a42fb8acae75d5::t_9a708311dfe7ec 161
+  s_a42fb8acae75d5::t_63ddb4e122661a 2284
+  s_a42fb8acae75d5::t_0249e639d7fd8e 2280
+  s_a42fb8acae75d5::t_10157ba95232ce 1944
+  s_a42fb8acae75d5::t_bc44f3bccb9cf3 2057
+  s_a42fb8acae75d5::t_8140c071438436 2579
+  s_a42fb8acae75d5::t_38581f594a7d67 924-928
+  s_a42fb8acae75d5::t_1336f0422319c2 2049
+  s_a42fb8acae75d5::t_e6a67aa7d44241 2264
+  s_a42fb8acae75d5::t_eb56a09ca3f20c 2038-2042,2055-2056,2059
+  s_a42fb8acae75d5::t_d7384e12dff45a 2153
+  s_a42fb8acae75d5::t_60f50cf173395f 2266
+  s_a42fb8acae75d5::t_58ea351391cb9a 2256
+  s_a42fb8acae75d5::t_27d80809b024a5 129-132
+  s_a42fb8acae75d5::t_16ab4df32ec498 78
+  s_a42fb8acae75d5::t_c056f7d93bc6f4 862
+  s_a42fb8acae75d5::t_0edad0a43f75d1 2290
+  s_a42fb8acae75d5::t_d5d47faa378ba9 2255
+  s_a42fb8acae75d5::t_70594efb5fdc90 2257
+  s_a42fb8acae75d5::t_2bb39e12e6c07a 2251
+  s_a42fb8acae75d5::t_433d394d8ae39c 2568
+  s_a42fb8acae75d5::t_5ca8b1e464ca0e 923
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "cca5b07c2ec7a7d0f510740e4a0ea9b1b86d600c",
+  "prompts": {},
+  "logical_commit_id": "cca5b07c2ec7a7d0f510740e4a0ea9b1b86d600c",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 11531,
+      "total_deletions": 5357
+    }
+  }
+}
