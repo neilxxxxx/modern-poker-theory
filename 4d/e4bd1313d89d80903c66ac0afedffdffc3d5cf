@@ -1,0 +1,25 @@
+src/data/quizzes.ts
+  s_a42fb8acae75d5::t_79def698aeb16a 18-25
+src/i18n/LocaleProvider.tsx
+  s_a42fb8acae75d5::t_b1f3abf0007f29 18
+  s_a42fb8acae75d5::t_72a5e07a680b23 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "4de4bd1313d89d80903c66ac0afedffdffc3d5cf",
+  "prompts": {},
+  "logical_commit_id": "4de4bd1313d89d80903c66ac0afedffdffc3d5cf",
+  "sessions": {
+    "s_a42fb8acae75d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31b503bf-f0be-4d3d-9546-ef91bab1c951",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 12470,
+      "total_deletions": 5841
+    }
+  }
+}
