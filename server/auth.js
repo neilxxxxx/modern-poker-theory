@@ -24,6 +24,10 @@ function publicUser(user) {
   return { id: user.id, nickname: user.nickname };
 }
 
+function isNicknameUniqueConstraintError(error) {
+  return error?.code === 'SQLITE_CONSTRAINT_UNIQUE' && error.message?.includes('users.nickname');
+}
+
 export function authRouter({ db, config }) {
   const router = express.Router();
 
@@ -48,6 +52,7 @@ export function authRouter({ db, config }) {
         return created;
       })();
     } catch (error) {
+      if (isNicknameUniqueConstraintError(error)) return res.status(400).json({ error: 'Nickname is unavailable' });
       if (error.message !== 'Invite claim failed') throw error;
       return res.status(400).json({ error: 'Invalid or expired invite code' });
     }

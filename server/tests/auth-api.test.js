@@ -75,6 +75,38 @@ test('concurrent register requests can only claim an invite once', async () => {
   });
 });
 
+test('concurrent register requests with different invites reject duplicate nickname as JSON', async () => {
+  await withServer(async ({ baseUrl, db }) => {
+    createInvite(db, {
+      codeHash: hashInviteCode('MPT-2NDV-ALID', config.sessionSecret),
+      note: 'second test invite',
+      expiresAt: '2099-01-01T00:00:00.000Z',
+      createdAt: new Date().toISOString(),
+    });
+
+    const registrations = await Promise.all([
+      fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ inviteCode: 'MPT-8KQ4-X7ZD', nickname: 'learner', password: 'password123' }),
+      }),
+      fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ inviteCode: 'MPT-2NDV-ALID', nickname: 'learner', password: 'password123' }),
+      }),
+    ]);
+
+    const statuses = registrations.map(response => response.status).sort();
+    assert.deepEqual(statuses, [201, 400]);
+
+    const rejected = registrations.find(response => response.status === 400);
+    assert.equal(rejected.headers.get('content-type').startsWith('application/json'), true);
+    assert.deepEqual(await rejected.json(), { error: 'Nickname is unavailable' });
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM users WHERE nickname = ?').get('learner').count, 1);
+  });
+});
+
 test('malformed session cookie returns controlled unauthenticated JSON', async () => {
   await withServer(async ({ baseUrl }) => {
     const response = await fetch(`${baseUrl}/api/me`, { headers: { cookie: 'mpt_session=%' } });
