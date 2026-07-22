@@ -106,6 +106,56 @@ The backup command copies `DATABASE_PATH` to `backups/YYYY-MM-DD-HH-mm.sqlite`, 
 
 Do not commit `.env`, SQLite database files under `data/`, or generated backups.
 
+## Public Access with Cloudflare Tunnel
+
+Cloudflare Tunnel lets learners reach the app over HTTPS without router port forwarding or exposing the home IP directly. The owner's computer must stay awake, online, and running both the app server and tunnel process.
+
+Quick temporary tunnel:
+
+```bash
+# Terminal 1: start the app from the project directory.
+npm run app:start
+
+# Terminal 2: replace 3000 with PORT from .env.
+cloudflared tunnel --url http://127.0.0.1:3000
+```
+
+Open the HTTPS URL printed by `cloudflared` from another device or network and register/login through the web UI.
+
+Stable named tunnel:
+
+```bash
+cloudflared tunnel login
+cloudflared tunnel create mpt-academy
+cloudflared tunnel route dns mpt-academy <your-hostname>
+cloudflared tunnel run mpt-academy
+```
+
+Use a Cloudflare Tunnel config that routes `<your-hostname>` to the local app, for example:
+
+```yaml
+tunnel: mpt-academy
+credentials-file: /Users/<you>/.cloudflared/<tunnel-id>.json
+ingress:
+  - hostname: <your-hostname>
+    service: http://127.0.0.1:3000
+  - service: http_status:404
+```
+
+For a stable tunnel, set `PUBLIC_BASE_URL=https://<your-hostname>` and `PORT=3000` in `.env` before starting the app.
+
+End-to-end checklist before sharing with learners:
+
+1. `npm run app:start` serves the app locally.
+2. The Cloudflare HTTPS URL loads the same app.
+3. `npm run invite:create -- --count 1` creates an invite code.
+4. A learner can register with that invite, log out, and log back in.
+5. Completing a lesson and quiz updates progress.
+6. Refreshing the browser keeps the same progress.
+7. Opening the same account from another browser shows server progress.
+8. Stopping and restarting the app keeps SQLite progress.
+9. `npm run db:backup` creates a timestamped backup.
+
 ## Built With AI
 
 - **Research & curriculum design** — GPT-5.5 with Extended Thinking synthesized Michael Acevedo's *Modern Poker Theory* into the 33-section treatise that drives all lesson content
