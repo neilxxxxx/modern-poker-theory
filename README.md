@@ -49,7 +49,7 @@ The course follows Acevedo's framework across 9 progressive modules:
 - **Reference Glossary** (`/reference`) — searchable index of 200+ key terms, filterable by module
 - **Proof-level game theory** — Module 10 includes formal proofs of the Indifference Principle, von Neumann's Minimax Theorem, MDF/alpha derivations, Nash existence, and Counterfactual Regret Minimization convergence
 - **Gamification**: XP, 7 levels (Fish → Poker Theorist), 14 badges, daily streak tracking
-- **Progress persistence** via localStorage — picks up where you left off
+- **Progress persistence** via localStorage for trial usage and server-backed accounts for invited learners
 
 ## Language Support / 语言支持
 
@@ -68,18 +68,43 @@ The course is structured around Acevedo's three-part framework:
 
 ## Running Locally
 
+For frontend-only curriculum development:
+
 ```bash
 npm install
 npm run dev
 ```
 
-Opens at `http://localhost:5173`
+Opens at `http://localhost:5173` and uses anonymous browser localStorage progress.
+
+For the self-hosted MVP with accounts, invites, sessions, and SQLite progress:
 
 ```bash
-npm run build   # production build → dist/
+cp .env.example .env
+# Edit .env and set SESSION_SECRET to a long random value.
+npm install
+npm run app:start
 ```
 
-No backend or API keys required. Fully static.
+`npm run app:start` builds the frontend into `dist/` and starts the local backend at `http://127.0.0.1:$PORT` using `DATABASE_PATH` from `.env`.
+
+Create one-time invite codes for learners:
+
+```bash
+npm run invite:create -- --count 10
+```
+
+Only the command output shows plaintext invite codes. Share each code with one learner; used or expired codes cannot register again.
+
+Back up the local SQLite database regularly:
+
+```bash
+npm run db:backup
+```
+
+The backup command copies `DATABASE_PATH` to `backups/YYYY-MM-DD-HH-mm.sqlite`, creates `backups/` when needed, and refuses to overwrite an existing backup. The owner is responsible for keeping the hosting computer awake while learners need access and for backing up `data/mpt-academy.sqlite` or the configured `DATABASE_PATH`.
+
+Do not commit `.env`, SQLite database files under `data/`, or generated backups.
 
 ## Built With AI
 
