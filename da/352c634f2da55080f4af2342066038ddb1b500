@@ -1,0 +1,49 @@
+src/components/layout/Navbar.tsx
+  s_6e4671b63ddad3::t_69f48724ae74aa 92-104
+  s_6e4671b63ddad3::t_d01fb6fc9be867 15
+  s_6e4671b63ddad3::t_8bfe7537d03a5a 30-32
+src/store/progressAdapter.test.ts
+  s_6e4671b63ddad3::t_3b7d95fb30bce8 3
+  s_6e4671b63ddad3::t_9e1b7c6667fc42 54-71,73
+  s_6e4671b63ddad3::t_a81f0083699ef5 52-53
+src/store/progressStoreMigration.test.ts
+  s_6e4671b63ddad3::t_a3d3c9e1cffead 1-69
+src/auth/AuthProvider.tsx
+  s_6e4671b63ddad3::t_e94788c8bc8c25 50-51,54-55,60-61,66,70
+  s_6e4671b63ddad3::t_6e619a20f9b9c1 11,13
+  s_6e4671b63ddad3::t_ce75986236d308 36-37
+  s_6e4671b63ddad3::t_0b66b3f05fdacf 45
+src/store/progressStore.ts
+  s_6e4671b63ddad3::t_3c734c1766284b 3-4
+  s_6e4671b63ddad3::t_3ce55132736552 29
+  s_6e4671b63ddad3::t_50318dc4b94c7f 146-156
+  s_6e4671b63ddad3::t_6753127aab8139 143-145
+  s_6e4671b63ddad3::t_bef7632f48170d 142
+src/auth/AuthContext.ts
+  s_6e4671b63ddad3::t_4149fb2dda141b 7-8
+src/i18n/copy.ts
+  s_6e4671b63ddad3::t_840bb2cdc60fd8 364
+  s_6e4671b63ddad3::t_b31d08db15843b 266
+  s_6e4671b63ddad3::t_d0a0ca2ac20996 71-72
+src/store/progressAdapter.ts
+  s_6e4671b63ddad3::t_a7a5d94943ba7d 64-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "da352c634f2da55080f4af2342066038ddb1b500",
+  "prompts": {},
+  "logical_commit_id": "da352c634f2da55080f4af2342066038ddb1b500",
+  "sessions": {
+    "s_6e4671b63ddad3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90f37892-e2b5-4254-8ceb-7235b7d19fa3",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 1858,
+      "total_deletions": 649
+    }
+  }
+}
