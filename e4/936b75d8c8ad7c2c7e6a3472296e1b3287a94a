@@ -1,0 +1,26 @@
+vite.config.ts
+  s_6e4671b63ddad3::t_901c817a3c5fd5 5-6,9-13
+server/tests/dev-runner.test.js
+  s_6e4671b63ddad3::t_25230e9b5a1213 1-17
+server/scripts/dev.js
+  s_6e4671b63ddad3::t_14e750ccfb270c 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "e4936b75d8c8ad7c2c7e6a3472296e1b3287a94a",
+  "prompts": {},
+  "logical_commit_id": "e4936b75d8c8ad7c2c7e6a3472296e1b3287a94a",
+  "sessions": {
+    "s_6e4671b63ddad3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90f37892-e2b5-4254-8ceb-7235b7d19fa3",
+        "model": "gpt-5.5"
+      },
+      "human_author": "lairongzeng <lairongzeng@bigo.sg>",
+      "total_additions": 2111,
+      "total_deletions": 983
+    }
+  }
+}
