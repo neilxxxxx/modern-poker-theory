@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createProgressAdapter, type ProgressSnapshot } from './progressAdapter.ts';
+import { createProgressAdapter, PROGRESS_STORAGE_KEY, type ProgressSnapshot } from './progressAdapter.ts';
 
 const snapshot: ProgressSnapshot = {
   completedLessons: ['module1-lesson1'],
@@ -49,6 +49,26 @@ test('progress adapter uses backend API for authenticated progress', async () =>
     ['/api/me/progress', 'PUT', 'include'],
   ]);
   assert.equal(storage.getItem('mpt-poker-progress'), null);
+});
+
+test('progress adapter migrates localStorage progress to the backend once', async () => {
+  const storage = new MemoryStorage();
+  storage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({ state: snapshot, version: 1 }));
+  const calls: Array<{ url: string; init?: RequestInit }> = [];
+  const adapter = createProgressAdapter({
+    storage,
+    fetcher: async (url, init) => {
+      calls.push({ url: String(url), init });
+      assert.deepEqual(JSON.parse(String(init?.body)).completedLessons, ['module1-lesson1']);
+      return jsonResponse(200, { progress: { ...snapshot, completedLessons: ['module1-lesson1', 'module1-lesson2'], xp: 20 } });
+    },
+  });
+
+  assert.deepEqual(await adapter.migrateAnonymousProgress(), { ...snapshot, completedLessons: ['module1-lesson1', 'module1-lesson2'], xp: 20 });
+  assert.deepEqual(calls.map(call => [call.url, call.init?.method, call.init?.credentials]), [
+    ['/api/me/progress/migrate', 'POST', 'include'],
+  ]);
+  assert.equal(storage.getItem(PROGRESS_STORAGE_KEY), null);
 });
 
 class MemoryStorage implements Storage {

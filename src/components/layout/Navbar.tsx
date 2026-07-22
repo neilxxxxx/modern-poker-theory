@@ -12,7 +12,7 @@ export function Navbar() {
   const location = useLocation();
   const { locale, setLocale } = useLocale();
   const copy = useCopy();
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout, progressMigrated, clearProgressMigrated } = useAuth();
   const authNav = getAuthNavState(user);
   const levelName = getLocalizedLevelName(locale, level.level);
 
@@ -27,8 +27,9 @@ export function Navbar() {
   const nextLocale = locale === 'en' ? 'zh' : 'en';
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#0d1f13]/95 backdrop-blur border-b border-[#2a4a30]">
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
+    <>
+      <nav className="sticky top-0 z-50 bg-[#0d1f13]/95 backdrop-blur border-b border-[#2a4a30]">
+        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <span className="text-xl">🃏</span>
           <span className="font-bold text-[#c9a227] hidden sm:block">MPT Academy</span>
@@ -88,7 +89,18 @@ export function Navbar() {
             </div>
           )}
         </div>
-      </div>
-    </nav>
+        </div>
+      </nav>
+      {progressMigrated && (
+        <div role="status" className="bg-[#162b1a] border-b border-[#2a4a30] text-[#f0ebe0]">
+          <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3 text-sm">
+            <span>{copy.auth.migrationSuccess}</span>
+            <button type="button" onClick={clearProgressMigrated} className="text-[#c9a227] hover:underline font-medium">
+              {copy.auth.dismiss}
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

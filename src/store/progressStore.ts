@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { XPEvent, QuizAttempt } from '../types';
-import { createProgressAdapter, EMPTY_PROGRESS, mergeServerSnapshot, normalizeSnapshot, type ProgressSnapshot } from './progressAdapter';
-import { createProgressSaveQueue } from './progressSaveQueue';
+import { createProgressAdapter, EMPTY_PROGRESS, mergeServerSnapshot, normalizeSnapshot, type ProgressSnapshot } from './progressAdapter.ts';
+import { createProgressSaveQueue } from './progressSaveQueue.ts';
 
 const SCHEMA_VERSION = 1;
 const progressSaveQueue = createProgressSaveQueue<ProgressSnapshot>();
@@ -26,6 +26,7 @@ interface ProgressState extends ProgressSnapshot {
   hasPassedQuiz: (moduleId: string) => boolean;
   loadAnonymousProgress: () => Promise<void>;
   loadServerProgress: () => Promise<void>;
+  migrateAnonymousProgressToServer: () => Promise<boolean>;
 }
 
 export const useProgressStore = create<ProgressState>()((set, get) => ({
@@ -138,6 +139,21 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
       if (revision === progressLoadRevision) {
         set({ ...mergeServerSnapshot(snapshotFromState(get()), snapshot), isServerBacked: true, isHydrating: false });
       }
+    } finally {
+      if (revision === progressLoadRevision) set({ isHydrating: false });
+    }
+  },
+
+  migrateAnonymousProgressToServer: async () => {
+    const revision = ++progressLoadRevision;
+    set({ isServerBacked: true, isHydrating: true });
+    try {
+      const migratedSnapshot = await getAdapter().migrateAnonymousProgress();
+      const snapshot = migratedSnapshot ?? await getAdapter().load({ authenticated: true });
+      if (revision === progressLoadRevision) {
+        set({ ...mergeServerSnapshot(snapshotFromState(get()), snapshot), isServerBacked: true, isHydrating: false });
+      }
+      return Boolean(migratedSnapshot);
     } finally {
       if (revision === progressLoadRevision) set({ isHydrating: false });
     }

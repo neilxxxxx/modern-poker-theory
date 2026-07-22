@@ -68,6 +68,8 @@ export type UiCopy = {
     creatingAccount: string;
     loginFailed: string;
     registrationFailed: string;
+    migrationSuccess: string;
+    dismiss: string;
     needAccess: string;
     registerWithInvite: string;
     alreadyRegistered: string;
@@ -261,7 +263,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     auth: {
       loginTitle: 'Login', loginSubtitle: 'Continue with your nickname and password.', registerTitle: 'Register', registerSubtitle: 'Use your one-time invite code to create an account.',
       inviteCode: 'Invite code', nickname: 'Nickname', password: 'Password', loginAction: 'Login', registerAction: 'Register', loggingIn: 'Logging in…', creatingAccount: 'Creating account…',
-      loginFailed: 'Login failed', registrationFailed: 'Registration failed', needAccess: 'Need access?', registerWithInvite: 'Register with an invite code', alreadyRegistered: 'Already registered?',
+      loginFailed: 'Login failed', registrationFailed: 'Registration failed', migrationSuccess: 'Your local progress was saved to this account.', dismiss: 'Dismiss', needAccess: 'Need access?', registerWithInvite: 'Register with an invite code', alreadyRegistered: 'Already registered?',
     },
     dashboard: {
       heading: 'Learning Modules', subheading: 'Complete modules in order. Each quiz unlocks the next module.', completeLabel: '✓ Complete',
@@ -359,7 +361,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     auth: {
       loginTitle: '登录', loginSubtitle: '使用昵称和密码继续学习。', registerTitle: '注册', registerSubtitle: '使用一次性邀请码创建账号。',
       inviteCode: '邀请码', nickname: '昵称', password: '密码', loginAction: '登录', registerAction: '注册', loggingIn: '登录中…', creatingAccount: '正在创建账号…',
-      loginFailed: '登录失败', registrationFailed: '注册失败', needAccess: '需要访问权限？', registerWithInvite: '使用邀请码注册', alreadyRegistered: '已经注册？',
+      loginFailed: '登录失败', registrationFailed: '注册失败', migrationSuccess: '你的本地学习进度已保存到这个账号。', dismiss: '知道了', needAccess: '需要访问权限？', registerWithInvite: '使用邀请码注册', alreadyRegistered: '已经注册？',
     },
     dashboard: { heading: '学习模块', subheading: '按顺序完成模块。每个测验通过后会解锁下一个模块。', completeLabel: '✓ 已完成', start: '开始', review: '复习', continue: '继续', retakeQuiz: '✓ 重做测验', takeQuiz: '参加测验 →', unlockMessage: moduleNumber => `🔒 完成模块 ${moduleNumber} 后解锁`, lessonsCount: count => `${count} 课` },
     lesson: { modulesBreadcrumb: '模块', quizPassed: '✓ 测验已通过', takeModuleQuiz: '参加模块测验 →', unlockQuiz: count => `完成全部 ${count} 课后解锁测验`, minutes: count => `约 ${count} 分钟`, completed: '✓ 已完成', keyTerms: '📖 关键术语', markComplete: xp => `✓ 标记完成（+${xp} XP）`, nextLesson: title => `下一课：${title} →` },

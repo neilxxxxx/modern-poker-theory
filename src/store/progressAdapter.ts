@@ -61,6 +61,19 @@ export function createProgressAdapter({ storage, fetcher }: ProgressAdapterDepen
       if (!response.ok) throw new Error(body.error ?? 'Unable to save progress');
       return normalizeSnapshot(body.progress);
     },
+    async migrateAnonymousProgress(): Promise<ProgressSnapshot | null> {
+      if (!storage.getItem(PROGRESS_STORAGE_KEY)) return null;
+      const response = await fetcher('/api/me/progress/migrate', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(loadAnonymousProgress(storage)),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error ?? 'Unable to migrate progress');
+      storage.removeItem(PROGRESS_STORAGE_KEY);
+      return normalizeSnapshot(body.progress);
+    },
   };
 }
 

@@ -8,8 +8,9 @@ const authClient = createAuthClient();
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [progressMigrated, setProgressMigrated] = useState(false);
   const loadAnonymousProgress = useProgressStore(state => state.loadAnonymousProgress);
-  const loadServerProgress = useProgressStore(state => state.loadServerProgress);
+  const migrateAnonymousProgressToServer = useProgressStore(state => state.migrateAnonymousProgressToServer);
 
   useEffect(() => {
     let active = true;
@@ -32,7 +33,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setUser(currentUser);
       try {
-        await loadServerProgress();
+        const migrated = await migrateAnonymousProgressToServer();
+        if (active) setProgressMigrated(migrated);
       } finally {
         if (active) setLoading(false);
       }
@@ -40,27 +42,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     void loadSession();
     return () => { active = false; };
-  }, [loadAnonymousProgress, loadServerProgress]);
+  }, [loadAnonymousProgress, migrateAnonymousProgressToServer]);
 
   const value = useMemo<AuthContextValue>(() => ({
     user,
     loading,
+    progressMigrated,
+    clearProgressMigrated: () => setProgressMigrated(false),
     login: async (request) => {
       const loggedInUser = await authClient.login(request);
-      await loadServerProgress();
+      const migrated = await migrateAnonymousProgressToServer();
+      setProgressMigrated(migrated);
       setUser(loggedInUser);
     },
     register: async (request) => {
       const registeredUser = await authClient.register(request);
-      await loadServerProgress();
+      const migrated = await migrateAnonymousProgressToServer();
+      setProgressMigrated(migrated);
       setUser(registeredUser);
     },
     logout: async () => {
       await authClient.logout();
+      setProgressMigrated(false);
       setUser(null);
       await loadAnonymousProgress();
     },
-  }), [loading, user, loadAnonymousProgress, loadServerProgress]);
+  }), [loading, user, progressMigrated, loadAnonymousProgress, migrateAnonymousProgressToServer]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
