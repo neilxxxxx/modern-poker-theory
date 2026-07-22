@@ -2,7 +2,7 @@ import type { LessonSection } from '../../types';
 import { HandDisplay } from '../cards/PlayingCard';
 import { PokerTable } from '../poker/PokerTable';
 import { RangeGrid } from '../poker/RangeGrid';
-import { useCopy } from '../../i18n/LocaleProvider';
+import { useCopy } from '../../i18n/useLocale';
 
 interface Props {
   sections: LessonSection[];

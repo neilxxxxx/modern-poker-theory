@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCopy } from '../../i18n/LocaleProvider';
+import { useCopy } from '../../i18n/useLocale';
 
 export function PotOddsCalc() {
   const copy = useCopy().tools.potOdds;

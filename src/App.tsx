@@ -7,6 +7,8 @@ import { Quiz } from './pages/Quiz';
 import { Tools } from './pages/Tools';
 import { Progress } from './pages/Progress';
 import { Reference } from './pages/Reference';
+import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 
 export default function App() {
   return (
@@ -21,6 +23,8 @@ export default function App() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/reference" element={<Reference />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Routes>
       </div>
     </BrowserRouter>

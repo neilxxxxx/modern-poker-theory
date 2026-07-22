@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { getModule } from '../data/modules';
 import { getQuiz } from '../data/quizzes';
-import { useCopy, useLocale } from '../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../i18n/useLocale';
 import { useProgressStore } from '../store/progressStore';
 import { QuizEngine } from '../components/quiz/QuizEngine';
 

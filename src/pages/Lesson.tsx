@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getModule, getModules } from '../data/modules';
-import { useCopy, useLocale } from '../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../i18n/useLocale';
 import { useProgressStore } from '../store/progressStore';
 import { LessonContent } from '../components/lessons/LessonContent';
 

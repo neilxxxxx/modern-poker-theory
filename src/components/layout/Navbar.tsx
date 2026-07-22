@@ -1,8 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useProgressStore } from '../../store/progressStore';
 import { getLevelForXP } from '../../types';
-import { useCopy, useLocale } from '../../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../../i18n/useLocale';
 import { getLocalizedLevelName } from '../../data/levels';
+import { useAuth } from '../../auth/useAuth';
+import { getAuthNavState } from '../../auth/navState';
 
 export function Navbar() {
   const { xp, streakDays } = useProgressStore();
@@ -10,6 +12,8 @@ export function Navbar() {
   const location = useLocation();
   const { locale, setLocale } = useLocale();
   const copy = useCopy();
+  const { user, loading, logout } = useAuth();
+  const authNav = getAuthNavState(user);
   const levelName = getLocalizedLevelName(locale, level.level);
 
   const navLinks = [
@@ -66,6 +70,23 @@ export function Navbar() {
             <span className="text-[#c9a227] text-sm font-bold">{xp.toLocaleString()} {copy.common.xp}</span>
             <span className="text-[#9db89f] text-xs hidden sm:block">· {levelName}</span>
           </Link>
+
+          {!loading && (
+            <div className="flex items-center gap-2 border-l border-[#2a4a30] pl-2">
+              {authNav.showLogin && <Link to="/login" className="text-[#9db89f] hover:text-[#f0ebe0] text-sm font-medium">{copy.nav.login}</Link>}
+              {authNav.showRegister && <Link to="/register" className="px-2.5 py-1 rounded-lg bg-[#c9a227] hover:bg-[#e8c347] text-black text-sm font-bold transition-colors">{copy.nav.register}</Link>}
+              {authNav.nickname && <span className="text-[#f0ebe0] text-sm font-medium max-w-24 truncate">{authNav.nickname}</span>}
+              {authNav.showLogout && (
+                <button
+                  type="button"
+                  onClick={() => void logout()}
+                  className="text-[#9db89f] hover:text-[#f0ebe0] text-sm font-medium"
+                >
+                  {copy.nav.logout}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </nav>

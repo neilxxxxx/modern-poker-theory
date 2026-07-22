@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { getModules } from '../data/modules';
-import { useCopy, useLocale } from '../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../i18n/useLocale';
 
 type TermEntry = {
   term: string;

@@ -155,6 +155,46 @@ test('progress requires quiz pass flag to match score threshold before awarding 
   }
 });
 
+test('server progress preserves curriculum lesson and quiz rewards plus speed badge', async () => {
+  const { baseUrl, cookie, close } = await setup();
+  try {
+    const response = await fetch(`${baseUrl}/api/me/progress`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json', cookie },
+      body: JSON.stringify({
+        completedLessons: ['module10-lesson1'],
+        quizAttempts: [{
+          id: 'module10-perfect-fast',
+          moduleId: 'module10',
+          startedAt: '2026-01-01T00:00:00.000Z',
+          completedAt: '2026-01-01T00:01:00.000Z',
+          answers: [
+            { questionId: 'm10q1', correct: true },
+            { questionId: 'm10q2', correct: true },
+            { questionId: 'm10q3', correct: true },
+            { questionId: 'm10q4', correct: true },
+            { questionId: 'm10q5', correct: true },
+            { questionId: 'm10q6', correct: true },
+            { questionId: 'm10q7', correct: true },
+            { questionId: 'm10q8', correct: true },
+          ],
+          score: 100,
+          passed: true,
+        }],
+      }),
+    });
+
+    assert.equal(response.status, 200);
+    const { progress } = await response.json();
+    assert.equal(progress.xp, 295);
+    assert.equal(progress.unlockedBadges.some(badge => badge.badgeId === 'mathematician'), true);
+    assert.equal(progress.unlockedBadges.some(badge => badge.badgeId === 'perfect-score'), true);
+    assert.equal(progress.unlockedBadges.some(badge => badge.badgeId === 'speed-demon'), true);
+  } finally {
+    await close();
+  }
+});
+
 test('progress remains isolated per user', async () => {
   const { baseUrl, cookies, close } = await setup([
     { inviteCode: 'MPT-2ABC-DEFG', nickname: 'second', password: 'password123' },

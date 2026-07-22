@@ -9,6 +9,9 @@ export type UiCopy = {
     reference: string;
     switchToEnglish: string;
     switchToChinese: string;
+    login: string;
+    register: string;
+    logout: string;
   };
   common: {
     xp: string;
@@ -50,6 +53,24 @@ export type UiCopy = {
     targetQuote: string;
     targetAttribution: string;
     startModule1: string;
+  };
+  auth: {
+    loginTitle: string;
+    loginSubtitle: string;
+    registerTitle: string;
+    registerSubtitle: string;
+    inviteCode: string;
+    nickname: string;
+    password: string;
+    loginAction: string;
+    registerAction: string;
+    loggingIn: string;
+    creatingAccount: string;
+    loginFailed: string;
+    registrationFailed: string;
+    needAccess: string;
+    registerWithInvite: string;
+    alreadyRegistered: string;
   };
   dashboard: {
     heading: string;
@@ -193,7 +214,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
   en: {
     nav: {
       home: 'Home', learn: 'Learn', tools: 'Tools', progress: 'Progress', reference: '📖 Reference',
-      switchToEnglish: 'English', switchToChinese: '中文',
+      switchToEnglish: 'English', switchToChinese: '中文', login: 'Login', register: 'Register', logout: 'Logout',
     },
     common: {
       xp: 'XP', module: 'Module', modules: 'Modules', lesson: 'lesson', lessons: 'lessons', quiz: 'Quiz',
@@ -236,6 +257,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       modulesHeading: '10 Modules, Zero to Dangerous', targetHeading: 'The Correct Target',
       targetQuote: 'Become a solver-literate, range-based, exploit-capable poker decision maker.',
       targetAttribution: '— inspired by Michael Acevedo\'s Modern Poker Theory', startModule1: 'Start Module 1 →',
+    },
+    auth: {
+      loginTitle: 'Login', loginSubtitle: 'Continue with your nickname and password.', registerTitle: 'Register', registerSubtitle: 'Use your one-time invite code to create an account.',
+      inviteCode: 'Invite code', nickname: 'Nickname', password: 'Password', loginAction: 'Login', registerAction: 'Register', loggingIn: 'Logging in…', creatingAccount: 'Creating account…',
+      loginFailed: 'Login failed', registrationFailed: 'Registration failed', needAccess: 'Need access?', registerWithInvite: 'Register with an invite code', alreadyRegistered: 'Already registered?',
     },
     dashboard: {
       heading: 'Learning Modules', subheading: 'Complete modules in order. Each quiz unlocks the next module.', completeLabel: '✓ Complete',
@@ -297,7 +323,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
   },
   zh: {
-    nav: { home: '首页', learn: '学习', tools: '工具', progress: '进度', reference: '📖 术语表', switchToEnglish: 'English', switchToChinese: '中文' },
+    nav: { home: '首页', learn: '学习', tools: '工具', progress: '进度', reference: '📖 术语表', switchToEnglish: 'English', switchToChinese: '中文', login: '登录', register: '注册', logout: '退出' },
     common: { xp: 'XP', module: '模块', modules: '模块', lesson: '课', lessons: '课', quiz: '测验', completed: '已完成', complete: '完成', passed: '已通过', done: '完成！', start: '开始', review: '复习', continue: '继续', backToModules: '← 返回模块', moduleNotFound: '找不到模块' },
     belts: { white: '白带', blue: '蓝带', purple: '紫带', brown: '棕带', black: '黑带' },
     landing: {
@@ -329,6 +355,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ],
       modulesHeading: '10 个模块，从零到危险', targetHeading: '正确目标', targetQuote: '成为懂求解器（solver）、以范围为核心、具备剥削能力的扑克决策者。',
       targetAttribution: '— 受 Michael Acevedo《Modern Poker Theory》启发', startModule1: '开始模块 1 →',
+    },
+    auth: {
+      loginTitle: '登录', loginSubtitle: '使用昵称和密码继续学习。', registerTitle: '注册', registerSubtitle: '使用一次性邀请码创建账号。',
+      inviteCode: '邀请码', nickname: '昵称', password: '密码', loginAction: '登录', registerAction: '注册', loggingIn: '登录中…', creatingAccount: '正在创建账号…',
+      loginFailed: '登录失败', registrationFailed: '注册失败', needAccess: '需要访问权限？', registerWithInvite: '使用邀请码注册', alreadyRegistered: '已经注册？',
     },
     dashboard: { heading: '学习模块', subheading: '按顺序完成模块。每个测验通过后会解锁下一个模块。', completeLabel: '✓ 已完成', start: '开始', review: '复习', continue: '继续', retakeQuiz: '✓ 重做测验', takeQuiz: '参加测验 →', unlockMessage: moduleNumber => `🔒 完成模块 ${moduleNumber} 后解锁`, lessonsCount: count => `${count} 课` },
     lesson: { modulesBreadcrumb: '模块', quizPassed: '✓ 测验已通过', takeModuleQuiz: '参加模块测验 →', unlockQuiz: count => `完成全部 ${count} 课后解锁测验`, minutes: count => `约 ${count} 分钟`, completed: '✓ 已完成', keyTerms: '📖 关键术语', markComplete: xp => `✓ 标记完成（+${xp} XP）`, nextLesson: title => `下一课：${title} →` },

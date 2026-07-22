@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PotOddsCalc } from '../components/tools/PotOddsCalc';
 import { EVCalculator } from '../components/tools/EVCalculator';
 import { RangeGrid } from '../components/poker/RangeGrid';
-import { useCopy } from '../i18n/LocaleProvider';
+import { useCopy } from '../i18n/useLocale';
 
 type ActiveTool = 'potodds' | 'ev' | 'range';
 

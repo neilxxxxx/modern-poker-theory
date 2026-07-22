@@ -4,7 +4,7 @@ import type { QuizQuestion, QuizAttempt, QuizAnswer } from '../../types';
 import { useProgressStore } from '../../store/progressStore';
 import { MODULE_BADGES } from '../../data/badges';
 import { HandDisplay } from '../cards/PlayingCard';
-import { useCopy } from '../../i18n/LocaleProvider';
+import { useCopy } from '../../i18n/useLocale';
 import type { UiCopy } from '../../i18n/copy';
 
 type QuizState = 'in-progress' | 'showing-feedback' | 'summary';
@@ -30,8 +30,8 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
   const [selectedOption, setSelectedOption] = useState<string | number | null>(null);
   const [numericInput, setNumericInput] = useState('');
   const [lastWasCorrect, setLastWasCorrect] = useState<boolean | null>(null);
-  const [startTime] = useState(Date.now());
-  const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [startTime] = useState(() => Date.now());
+  const [questionStartTime, setQuestionStartTime] = useState(() => Date.now());
   const [attempt, setAttempt] = useState<QuizAttempt | null>(null);
 
   const question = questions[currentIndex];
@@ -40,7 +40,7 @@ export function QuizEngine({ moduleId, questions }: QuizEngineProps) {
     if (!question) return;
 
     let answer: string | number;
-    let correct = false;
+    let correct: boolean;
     const timeMs = Date.now() - questionStartTime;
 
     if (question.type === 'multi-choice') {

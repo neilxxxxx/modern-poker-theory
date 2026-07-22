@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCopy } from '../../i18n/LocaleProvider';
+import { useCopy } from '../../i18n/useLocale';
 
 const RANKS = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'] as const;
 

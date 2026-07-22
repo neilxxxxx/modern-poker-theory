@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getModules } from '../data/modules';
-import { useCopy, useLocale } from '../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../i18n/useLocale';
 import { useProgressStore } from '../store/progressStore';
 import type { BeltRank } from '../types';
 

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { getBadges } from '../data/badges';
 import { getModules } from '../data/modules';
 import { getLocalizedLevelName } from '../data/levels';
-import { useCopy, useLocale } from '../i18n/LocaleProvider';
+import { useCopy, useLocale } from '../i18n/useLocale';
 import { useProgressStore } from '../store/progressStore';
 import { getLevelForXP, getNextLevel, LEVELS } from '../types';
 
